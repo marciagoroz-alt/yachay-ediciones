@@ -138,7 +138,13 @@ h1{max-width:9ch}
 .como-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center;margin-top:32px}
 .como-grid .hilo{margin-top:0}
 @media(max-width:860px){.side-head,.como-grid{grid-template-columns:1fr}.panel.side{max-width:280px}}
+.collage .linea{position:absolute;left:14%;top:41%;width:100vw;height:9px;background:var(--ink);z-index:1}
+.panel .dg.top{top:88%;height:12px;transform:rotate(-24deg);z-index:3}
+.panel .dg.rev{top:8%;left:-10%;transform:rotate(28deg);z-index:1}
+.panel .hl.thin{top:60%;height:4px}
+@media(min-width:861px){.side-head{grid-template-columns:260px 1fr}.side-head .panel{order:-1}}
 main section{overflow-x:clip}
+.hero-full{padding:0}
 @media(max-width:600px){header nav a:not(.btn){display:none}.brand{font-size:22px}.bar{padding:10px 16px}.btn{padding:12px 16px}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.collage{justify-self:start;max-width:380px;margin-top:20px}}
 </style>
@@ -154,7 +160,7 @@ main section{overflow-x:clip}
 </div></header>
 
 <main id="main">
-<section id="inicio" class="hero wrap">
+<section id="inicio" class="hero-full"><div class="hero wrap">
   <div>
     <h1>Tus fotos, hechas <mark>libro</mark>.</h1>
     <p class="lead">Esas fotos que nunca llegaste a ordenar tienen una historia. La escribo, la diseño y la edito con vos: un libro con narrativa propia, estética cuidada y producción editorial real. Para un regalo, un cumpleaños, un homenaje o porque sí.</p>
@@ -162,7 +168,8 @@ main section{overflow-x:clip}
   </div>
   <div class="collage">
     <span class="bar"></span>
-    <div class="panel teal"><span class="hl"></span><span class="dg"></span><img src="collage-1.png" alt="Mujer con cabeza de búho"></div>
+    <span class="linea"></span>
+    <div class="panel teal"><img src="collage-1.png" alt="Mujer con cabeza de búho"></div>
     <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="56" fill="#d91e2a"/>
       <defs><path id="anillo" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>
       <g class="giro"><text font-size="15" font-weight="700" letter-spacing="1.5" fill="#0f0f10"><textPath href="#anillo" textLength="505" lengthAdjust="spacing">UNA HISTORIA PROPIA · DOS FORMATOS · UN LIBRO ·</textPath></text></g></svg>
@@ -171,12 +178,12 @@ main section{overflow-x:clip}
     <p>Primera edición. Para tenerlo antes de las fiestas, recibo materiales hasta el <span data-fill="limite"></span>.</p>
   </aside>
   </div>
-</section>
+</div></section>
 
 <section id="mas"><div class="wrap">
   <div class="side-head"><div><h2>No es un álbum: es una publicación</h2>
   <p class="sub">Un álbum acomoda fotos. Un libro les da contexto: qué pasó, quiénes estaban, por qué importa. Ese es el trabajo.</p></div>
-  <div class="panel side blue"><span class="hl"></span><span class="dg"></span><img src="collage-2.png" alt="Persona con cabeza de pez"></div></div>
+  <div class="panel side blue"><span class="dg top"></span><img src="collage-2.png" alt="Persona con cabeza de pez"></div></div>
   <div class="cards">
     <div class="box"><h3>Narrativa</h3><p>Escribo un relato a partir de lo que me contás y le doy a cada foto un lugar en la historia. Nadie tiene que saber escribir.</p></div>
     <div class="box"><h3>Estética</h3><p>Tres lenguajes visuales con criterio de diseño editorial: tipografía, color, ritmo y espacios en blanco pensados para la historia.</p></div>
@@ -194,7 +201,7 @@ main section{overflow-x:clip}
     <li><strong>Revisás y aprobás</strong><span>Una ronda de correcciones incluida: nombres, fechas, textos y composición.</span></li>
     <li><strong>Saldo y entrega</strong><span>Al abonar el saldo recibís, por enlace privado, el PDF de impresión, el EPUB y las guías.</span></li>
   </ol>
-  <div class="panel side pinkp"><span class="hl"></span><span class="dg"></span><img src="collage-3.png" alt="Mujer con cabeza de zorro"></div></div>
+  <div class="panel side pinkp"><span class="dg rev"></span><span class="hl thin"></span><img src="collage-3.png" alt="Mujer con cabeza de zorro"></div></div>
 </div></section>
 
 <section id="modelos"><div class="wrap">
