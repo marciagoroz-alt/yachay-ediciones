@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yachay · Ediciones de memoria — Colección Nostalgia / Rústica (16 Páginas · 20 Fotografías)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-cream: #f4efe4;      /* Papel cálido de archivo */
+      --paper-kraft: #e7decb;      /* Cartón / kraft suave */
+      --ink-sepia: #2b241d;        /* Tinta marrón oscuro / sepia profundo */
+      --muted-sepia: #6b5e4f;
+      --olive-cover: #55613c;      /* Verde oliva de cubierta */
+      --terracotta: #c8522b;       /* Naranja terracota / quemado */
+      --ochre-rust: #c9862a;       /* Ocre tostado */
+      --brick-red: #8e3524;        /* Teja / óxido */
+      --spine-dark: #2a2821;
+      --page-w: 148mm;
+      --page-h: 210mm;
+      --spine-w: 9mm;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1b1916;
+      color: var(--ink-sepia);
+      font-family: 'Libre Baskerville', serif;
+      padding: 28px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 305mm;
+      background: #2b2722;
+      color: #f4efe4;
+      padding: 12px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12.5px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .bar strong { color: #e2875c; }
+
+    /* ============================================================
+       CUBIERTA EXTERIOR: CONTRATAPA + LOMO + TAPA VERDE OLIVA CON VENTANA NARANJA
+       ============================================================ */
+    .full-cover-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--page-w) var(--spine-w) var(--page-w);
+      height: var(--page-h);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      background: var(--olive-cover);
+    }
+
+    .panel-back,
+    .panel-front {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      background: var(--olive-cover);
+      color: var(--paper-cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-spine {
+      position: relative;
+      width: var(--spine-w);
+      height: var(--page-h);
+      background: var(--spine-dark);
+      color: var(--paper-kraft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12mm 0;
+    }
+
+    .spine-vertical-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Tapa verde oliva con ventana troquelada / marco naranja terracota y foto sepia */
+    .panel-front {
+      padding: 16mm 15mm 14mm 15mm;
+    }
+
+    .type-stamp {
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .diecut-window-wrap {
+      position: relative;
+      width: 82mm;
+      height: 98mm;
+      margin: 4mm auto;
+      background: var(--terracotta);
+      padding: 5.5mm;
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.38);
+    }
+
+    .diecut-photo-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #2b241d;
+    }
+
+    .diecut-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(45%) contrast(1.14) brightness(0.95);
+      display: block;
+    }
+
+    .cover-nostalgia-title {
+      text-align: center;
+    }
+
+    .nostalgia-h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-weight: 700;
+      font-size: 22pt;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--paper-cream);
+    }
+
+    .nostalgia-sub {
+      font-family: 'Special Elite', cursive;
+      font-size: 9.5pt;
+      color: #e6d8be;
+      margin-top: 2.5mm;
+      letter-spacing: 0.04em;
+    }
+
+    .panel-back {
+      padding: 16mm 15mm;
+    }
+
+    .back-synopsis {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 12.5pt;
+      line-height: 1.52;
+      color: var(--paper-cream);
+      max-width: 112mm;
+    }
+
+    .back-foot {
+      border-top: 1px solid rgba(244, 239, 228, 0.25);
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5pt;
+      color: #e6d8be;
+    }
+
+    /* ============================================================
+       PLIEGOS INTERIORES (16 Páginas · Papel crema + Sepia + Archivo)
+       ============================================================ */
+    .spread {
+      position: relative;
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+      background: var(--paper-cream);
+      display: grid;
+      grid-template-columns: var(--page-w) var(--page-w);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .spread::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 20px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(43,36,29,0) 0%, rgba(43,36,29,0.12) 50%, rgba(43,36,29,0) 100%);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      padding: 15mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper-cream);
+    }
+
+    .page.kraft-bg {
+      background: var(--paper-kraft);
+    }
+
+    /* Tratamiento fotográfico sepia cálido */
+    .sepia-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(38%) contrast(1.12) brightness(0.97);
+      display: block;
+    }
+
+    /* Relato estilo carta / crónica mecanografiada y literaria */
+    .archive-prose {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 10.2pt;
+      line-height: 1.58;
+      color: var(--ink-sepia);
+    }
+
+    .archive-prose p {
+      margin-bottom: 3.8mm;
+    }
+
+    .typewriter-note {
+      font-family: 'Special Elite', cursive;
+      font-size: 9.2pt;
+      line-height: 1.45;
+      color: var(--terracotta);
+    }
+
+    .date-tag {
+      display: inline-block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1.5mm 3mm;
+      border: 1px solid var(--ink-sepia);
+      color: var(--ink-sepia);
+    }
+
+    .folio {
+      position: absolute;
+      bottom: 8mm;
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5pt;
+      letter-spacing: 0.12em;
+      color: var(--muted-sepia);
+    }
+    .folio-l { left: 15mm; }
+    .folio-r { right: 15mm; }
+
+    /* Legales & Agradecimiento tipo ficha de archivo */
+    .legals-archive {
+      border-top: 1px dashed var(--muted-sepia);
+      padding-top: 4mm;
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.1pt;
+      line-height: 1.48;
+      color: var(--muted-sepia);
+    }
+    .legals-archive p { margin-bottom: 2mm; }
+
+    .index-card-thanks {
+      background: #faf6ee;
+      border: 1px solid rgba(43, 36, 29, 0.25);
+      border-top: 4mm solid var(--terracotta);
+      padding: 5.5mm 6mm;
+      box-shadow: 0 6px 16px rgba(43, 36, 29, 0.08);
+    }
+
+    /* Foto montada en cartulina con borde */
+    .mounted-photo {
+      background: #faf6ee;
+      padding: 3.5mm;
+      border: 1px solid rgba(43, 36, 29, 0.18);
+      box-shadow: 0 4px 12px rgba(43, 36, 29, 0.08);
+    }
+
+    /* Damero alternado estilo Zavattini: cuadros de color plenos intercalados con fotos más chicas (sin texto adentro) */
+    .zavattini-checkerboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(5, 29mm);
+      gap: 2.2mm;
+    }
+    .z-photo {
+      overflow: hidden;
+      background: #2b241d;
+    }
+    .z-color {
+      width: 100%;
+      height: 100%;
+    }
+    .z-orange { background: #d65a24; }
+    .z-ochre  { background: #d4961a; }
+    .z-olive  { background: #6b7352; }
+    .z-brick  { background: #9c3322; }
+
+    /* Hoja botánica / recuerdo táctil (guiño a referencia de hoja seca) */
+    .botanical-specimen {
+      width: 68mm;
+      height: 84mm;
+      background: #faf6ee;
+      border: 1px solid rgba(43, 36, 29, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6mm;
+      margin: 0 auto;
+    }
+
+        /* Recurso visual y guía estética: hojas secas reales (listas para colocar en ../Images/ al armar en Sigil) */
+    .leaf-guide-cross {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) rotate(-10deg);
+      width: 28mm;
+      height: 34mm;
+      z-index: 28;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(43, 36, 29, 0.25));
+    }
+
+    .leaf-guide-cross img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Pila de hojas secas donde reposa una fotografía */
+    .leaf-pile-stage {
+      position: relative;
+      width: 112mm;
+      height: 118mm;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .leaf-pile-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(43, 36, 29, 0.25));
+    }
+
+    .leaf-pile-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-resting-on-leaves {
+      position: relative;
+      z-index: 14;
+      width: 66mm;
+      height: 74mm;
+      background: #faf6ee;
+      padding: 3mm;
+      border: 1px solid rgba(43, 36, 29, 0.24);
+      box-shadow: 0 12px 24px rgba(43, 36, 29, 0.32);
+      transform: rotate(-1.5deg);
+    }
+
+    @media print {
+      body { background: none; padding: 0; gap: 0; }
+      .bar { display: none; }
+      .full-cover-spread,
+      .spread { box-shadow: none; page-break-after: always; }
+      .spread::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <span><strong>YACHAY · EDICIONES DE MEMORIA</strong> — Colección Nostalgia (Rústica) · 16 páginas interiores + Cubierta · 20 fotografías</span>
+    <span><strong>Ctrl + P</strong> para exportar el PDF imprimible</span>
+  </div>
+
+  <!-- ============================================================
+       CUBIERTA EXTERIOR: CONTRATAPA + LOMO + TAPA VERDE OLIVA CON VENTANA NARANJA (#01)
+       ============================================================ -->
+  <section class="full-cover-spread" aria-label="Cubierta Nostalgia / Rústica">
+    <!-- CONTRATAPA -->
+    <div class="panel-back">
+      <div>
+        <p class="type-stamp" style="color: #e6d8be;">Edición 2026 · Archivo familiar</p>
+      </div>
+
+      <p class="back-synopsis">
+        Hay recuerdos que tienen olor a papel guardado, a sobremesa larga y a patios de tarde. Este libro reúne las fotografías y las historias que pasaron de mano en mano para que no se pierda el hilo de lo que fuimos construyendo.
+      </p>
+
+      <div class="back-foot">
+        <strong>Yachay · Ediciones de memoria</strong>
+        <span>Tu lugar · Tu fecha</span>
+      </div>
+    </div>
+
+    <!-- LOMO -->
+    <div class="panel-spine">
+      <span class="spine-vertical-text">Yachay</span>
+      <span class="spine-vertical-text">La memoria de los patios · 2026</span>
+      <span class="spine-vertical-text">Nostalgia</span>
+    </div>
+
+    <!-- TAPA VERDE OLIVA CON VENTANA TERRACOTA (Foto #01 de 20) -->
+    <div class="panel-front">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <span class="type-stamp" style="color: #e6d8be;">Yachay</span>
+        <span class="type-stamp" style="color: #e6d8be;">Colección Nostalgia</span>
+      </div>
+
+      <div class="diecut-window-wrap">
+        <div class="diecut-photo-inner">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=85" alt="Fotografía 01 - Retrato de archivo" />
+        </div>
+      </div>
+
+      <div class="cover-nostalgia-title">
+        <h1 class="nostalgia-h1">La memoria de los patios</h1>
+        <p class="nostalgia-sub">Crónica de raíces y días compartidos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 01 – 02: PORTADILLA, LEGALES, FICHA DE AGRADECIMIENTO Y PRÓLOGO
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 1 y 2">
+    <!-- PÁGINA 01 -->
+    <div class="page">
+      <div style="margin-top: 6mm;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span class="type-stamp" style="color: var(--muted-sepia);">Yachay · Ediciones de memoria</span>
+          <span class="type-stamp" style="background: var(--olive-cover); color: var(--paper-cream); padding: 1.5mm 2.5mm;">Colección Nostalgia</span>
+        </div>
+
+        <h2 style="font-size: 24pt; line-height: 1.12; margin-top: 10mm;">La memoria de los patios</h2>
+        <p class="typewriter-note" style="margin-top: 2.5mm;">Archivo personal y relato · 2026</p>
+      </div>
+
+      <div class="legals-archive">
+        <p><strong>Edición y diseño:</strong> Yachay · Ediciones de memoria (Marcia Goroz).</p>
+        <p><strong>Privacidad y archivo:</strong> las fotografías y relatos pertenecen al ámbito privado de la persona contratante. Su tratamiento se rige por la confidencialidad y los principios de la Ley 25.326 y la Ley 26.061.</p>
+        <p style="margin-bottom: 0;"><strong>Derechos:</strong> ejemplar único de circulación personal; queda prohibida su reproducción comercial o difusión pública sin autorización expresa.</p>
+      </div>
+
+      <span class="folio folio-l">01</span>
+    </div>
+
+    <!-- PÁGINA 02 -->
+    <div class="page">
+      <div class="index-card-thanks">
+        <span class="type-stamp" style="color: var(--terracotta); display:block; margin-bottom: 2mm;">Agradecimiento</span>
+        <p style="font-style: italic; font-size: 11.5pt; line-height: 1.42;">
+          “A quienes guardaron las fotos viejas en cajas de zapatos, contaron las historias una y otra vez y nos enseñaron de dónde venimos.”
+        </p>
+      </div>
+
+      <div>
+        <div style="border-bottom: 1px solid var(--ink-sepia); padding-bottom: 2mm; margin-bottom: 4mm;">
+          <span class="type-stamp">Prólogo</span>
+        </div>
+        <div class="archive-prose">
+          <p>
+            Todo álbum familiar empieza antes de nosotros: en una mesa larga bajo la sombra de un árbol, en un retrato en blanco y negro guardado en un cajón o en las fechas anotadas con birome al dorso de una foto.
+          </p>
+          <p>
+            Este libro reúne veinte imágenes y sus relatos para que esa memoria tenga forma de objeto, se pueda hojear despacio y pase de generación en generación.
+          </p>
+        </div>
+      </div>
+
+      <span class="folio folio-r">02</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 03 – 04: RETRATO MONTADO (#02) + CARTA / FECHA
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 3 y 4">
+    <!-- Página 03 (Foto #02 de 20) -->
+    <div class="page kraft-bg" style="justify-content: center; align-items: center;">
+      <div class="mounted-photo" style="width: 96mm; height: 124mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85" alt="Fotografía 02 - Archivo" />
+      </div>
+      <p class="typewriter-note" style="margin-top: 4mm;">Fig. 01 — Los domingos de antes</p>
+      <span class="folio folio-l">03</span>
+    </div>
+
+    <!-- Página 04 -->
+    <div class="page" style="justify-content: center; gap: 6mm;">
+      <div>
+        <span class="date-tag">Archivo · Origen</span>
+      </div>
+      <h3 style="font-size: 19pt; line-height: 1.18;">Donde siempre volvemos</h3>
+      <div class="archive-prose">
+        <p>
+          Hay lugares que no cambian aunque pasen los años: el ruido de la pava en la cocina, las sillas sacadas a la vereda cuando baja el sol y la costumbre de celebrar cualquier excusa con comida casera.
+        </p>
+        <p>
+          Mirar estas fotos en tono sepia devuelve enseguida esa temperatura: la certeza de tener raíces firmes y brazos abiertos.
+        </p>
+      </div>
+      <span class="folio folio-r">04</span>
+    </div>
+    
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 05 – 06: FICHA DE RECUERDOS (#03, #04, #05) + ANOTACIONES
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 5 y 6">
+    <!-- Página 05 (Fotos #03 y #04 de 20) -->
+    <div class="page" style="justify-content: space-between;">
+      <div class="mounted-photo" style="height: 68mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80" alt="Fotografía 03" />
+      </div>
+
+      <div class="archive-prose">
+        <p>
+          Cada fotografía guardada tiene su propia historia detrás: quién apretó el botón, qué se estaba festejando y qué quedó fuera de cuadro.
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 4mm; align-items: center;">
+        <div class="mounted-photo" style="height: 46mm;">
+          <img class="sepia-photo" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=600&q=80" alt="Fotografía 04" />
+        </div>
+        <p class="typewriter-note">
+          “Anotado al dorso: verano en familia, sin apuro y con todos presentes.”
+        </p>
+      </div>
+      <span class="folio folio-l">05</span>
+    </div>
+
+    <!-- Página 06 (Foto #05 de 20) -->
+    <div class="page kraft-bg" style="justify-content: space-between;">
+      <div>
+        <span class="date-tag" style="border-color: var(--terracotta); color: var(--terracotta);">Cuaderno de viaje</span>
+        <h3 style="font-size: 18pt; margin-top: 4mm;">Las manos que sostienen</h3>
+      </div>
+
+      <div class="archive-prose">
+        <p>
+          En las familias hay gestos que se heredan sin palabras: la forma de cebar un mate, de doblar un mantel o de acompañar en silencio cuando hace falta.
+        </p>
+      </div>
+
+      <div class="mounted-photo" style="height: 64mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Fotografía 05" />
+      </div>
+      <span class="folio folio-r">06</span>
+    </div>
+    
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 07 – 08: MOSAICO TERRACOTA, OLIVA Y OCRE (#06 a #13)
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 7 y 8">
+    <!-- Página 07: Damero alternado estilo Zavattini — cuadros de color plenos intercalados con fotos más chicas (#06 a #13) -->
+    <div class="page" style="justify-content: center;">
+      <div class="zavattini-checkerboard">
+        <!-- Fila 1 -->
+        <div class="z-color z-orange"></div>
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Fotografía 06" /></div>
+        <div class="z-color z-ochre"></div>
+
+        <!-- Fila 2 -->
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Fotografía 07" /></div>
+        <div class="z-color z-olive"></div>
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Fotografía 08" /></div>
+
+        <!-- Fila 3 -->
+        <div class="z-color z-olive"></div>
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="Fotografía 09" /></div>
+        <div class="z-color z-ochre"></div>
+
+        <!-- Fila 4 -->
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Fotografía 10" /></div>
+        <div class="z-color z-brick"></div>
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=400&q=80" alt="Fotografía 11" /></div>
+
+        <!-- Fila 5 -->
+        <div class="z-color z-brick"></div>
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80" alt="Fotografía 12" /></div>
+        <div class="z-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=400&q=80" alt="Fotografía 13" /></div>
+      </div>
+      <span class="folio folio-l">07</span>
+    </div>
+
+    <!-- Página 08: Crónica de archivo -->
+    <div class="page" style="justify-content: center; gap: 6mm;">
+      <span class="date-tag">Mosaico de época</span>
+      <h3 style="font-size: 19pt;">Los años en que crecimos</h3>
+      <div class="archive-prose">
+        <p>
+          Puestas una al lado de la otra, las fotos revelan lo que el día a día nos hacía pasar por alto: cómo cambiaron los gestos, cómo se sumaron nuevas caras a la mesa y cuánto se mantuvo intacto.
+        </p>
+        <p>
+          Los tonos terracota, verde oliva y ocre acompañan este recorrido como las tapas de los viejos álbumes familiares.
+        </p>
+      </div>
+      <span class="folio folio-r">08</span>
+    </div>
+    
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 09 – 10: CRÓNICA DE GENERACIONES (#14 y #15)
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 9 y 10">
+    <!-- Página 09 (Foto #14 de 20) -->
+    <div class="page" style="justify-content: space-between;">
+      <div class="archive-prose" style="margin-top: 4mm;">
+        <p>
+          Hay fotografías que parecen detenidas en una luz dorada: tardes de campo, cumpleaños en el patio y abrazos que duran más que el disparo de la cámara.
+        </p>
+      </div>
+
+      <div class="mounted-photo" style="height: 102mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=850&q=85" alt="Fotografía 14" />
+      </div>
+      <span class="folio folio-l">09</span>
+    </div>
+
+    <!-- Página 10 (Foto #15 de 20 reposando sobre una pila de hojas secas) -->
+    <div class="page kraft-bg" style="justify-content: space-between;">
+      <div class="leaf-pile-stage">
+        <div class="leaf-pile-backdrop" aria-hidden="true">
+          <img src="../Images/hojas-pila.png" alt="" />
+        </div>
+
+        <div class="photo-resting-on-leaves">
+          <img class="sepia-photo" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=850&q=85" alt="Fotografía 15 sobre pila de hojas secas" />
+        </div>
+      </div>
+
+      <div class="archive-prose">
+        <p>
+          Como una foto apoyada sobre un montón de hojas recogidas en el patio: cada imagen descansa sobre el tiempo que la rodea.
+        </p>
+      </div>
+      <span class="folio folio-r">10</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 11 – 12: RETRATO DE ARCHIVO (#16) + ELEMENTO BOTÁNICO / TÁCTIL
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 11 y 12">
+    <!-- Página 11 (Foto #16 de 20) -->
+    <div class="page" style="justify-content: center; align-items: center;">
+      <div class="mounted-photo" style="width: 96mm; height: 126mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Fotografía 16" />
+      </div>
+      <p class="typewriter-note" style="margin-top: 4mm;">Fig. 02 — Retrato guardado</p>
+      <span class="folio folio-l">11</span>
+    </div>
+
+    <!-- Página 12: Guiño táctil de herbario / recuerdo conservado entre páginas -->
+    <div class="page kraft-bg" style="justify-content: center; align-items: center; gap: 6mm; text-align: center;">
+      <div class="botanical-specimen">
+        <svg width="95" height="120" viewBox="0 0 100 130" fill="none">
+          <path d="M50 120 L50 22" stroke="#6b4423" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M50 22 C30 35, 16 55, 22 76 C34 72, 44 64, 50 56 C56 64, 66 72, 78 76 C84 55, 70 35, 50 22 Z" fill="#b86b35" opacity="0.88"/>
+          <path d="M50 56 C28 65, 14 82, 24 100 C36 96, 45 88, 50 80 C55 88, 64 96, 76 100 C86 82, 72 65, 50 56 Z" fill="#8f4b22" opacity="0.85"/>
+          <line x1="42" y1="106" x2="58" y2="106" stroke="#2b241d" stroke-width="1.5"/>
+        </svg>
+        <span class="type-stamp" style="font-size: 6.5pt; color: var(--muted-sepia); margin-top: 3mm;">Recuerdo conservado</span>
+      </div>
+      <p style="font-style: italic; font-size: 10.5pt; max-width: 92mm; color: var(--ink-sepia);">
+        “Como una hoja guardada entre las páginas de un libro viejo para acordarnos de qué estación estábamos viviendo.”
+      </p>
+      <span class="folio folio-r">12</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 13 – 14: ÚLTIMA SECUENCIA (#17, #18, #19) + RELATO FINAL
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 13 y 14">
+    <!-- Página 13 (Fotos #17, #18, #19 de 20) -->
+    <div class="page" style="justify-content: space-between;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; height: 56mm;">
+        <div class="mounted-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Fotografía 17" /></div>
+        <div class="mounted-photo"><img class="sepia-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Fotografía 18" /></div>
+      </div>
+
+      <div class="mounted-photo" style="height: 82mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Fotografía 19" />
+      </div>
+      <span class="folio folio-l">13</span>
+    </div>
+
+    <!-- Página 14 -->
+    <div class="page" style="justify-content: center; gap: 6mm;">
+      <span class="date-tag" style="border-color: var(--olive-cover); color: var(--olive-cover);">Cierre de cuaderno</span>
+      <h3 style="font-size: 19pt;">Lo que pasa de mano en mano</h3>
+      <div class="archive-prose">
+        <p>
+          Cuando alguien abre este libro dentro de diez o veinte años, va a encontrar algo más que caras conocidas: va a encontrar el tono de una época y la forma en que supimos cuidarnos.
+        </p>
+        <p>
+          Por eso cada imagen tiene su fecha, su lugar y su palabra justa.
+        </p>
+      </div>
+      <span class="folio folio-r">14</span>
+    </div>
+    
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 15 – 16: RETRATO FINAL (#20) Y COLOFÓN EN HOJA APARTE
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 15 y 16">
+    <!-- Página 15 (Foto #20 de 20) -->
+    <div class="page kraft-bg" style="justify-content: center; align-items: center; gap: 5mm;">
+      <div class="mounted-photo" style="width: 78%; height: 94mm;">
+        <img class="sepia-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85" alt="Fotografía 20 - Cierre" />
+      </div>
+      <p class="typewriter-note">“Fin de esta entrega · La historia sigue.”</p>
+      <span class="folio folio-l">15</span>
+    </div>
+
+    <!-- Página 16: COLOFÓN INDEPENDIENTE -->
+    <div class="page" style="justify-content: space-between; padding-top: 22mm; padding-bottom: 18mm;">
+      <div>
+        <div style="display:grid; grid-template-columns: repeat(3, 10mm); height: 2.5mm; margin-bottom: 5mm;" aria-hidden="true">
+          <span style="background: var(--olive-cover);"></span>
+          <span style="background: var(--terracotta);"></span>
+          <span style="background: var(--ochre-rust);"></span>
+        </div>
+        <p class="type-stamp" style="color: var(--ink-sepia);">Yachay · Ediciones de memoria</p>
+      </div>
+
+      <div style="border-top: 1px solid var(--ink-sepia); padding-top: 5mm; font-size: 8pt; line-height: 1.6; color: var(--muted-sepia); max-width: 105mm;">
+        <p class="type-stamp" style="color: var(--ink-sepia); margin-bottom: 3mm;">
+          Colofón
+        </p>
+        <p>
+          Este libro fue editado, compuesto y maquetado por <strong>Yachay · Ediciones de memoria</strong>.
+        </p>
+        <p style="margin-top: 3mm;">
+          Se terminó de producir en diciembre de 2026, como ejemplar único de archivo personal.
+        </p>
+      </div>
+
+      <span class="folio folio-r">16</span>
+    </div>
+  </section>
+
+</body>
+</html>

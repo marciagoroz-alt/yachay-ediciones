@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yachay · Ediciones de memoria — libros personalizados a partir de tus fotos</title>
+<meta name="description" content="Elegís un modelo, contás la historia y compartís tus fotos. Recibís un libro editado: PDF listo para imprimir y EPUB 3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfbf9;--ink:#0f0f10;--muted:#55555a;--line:#d9d9d4;--red:#d91e2a;--fluo:#e4ff3d;--turq:#2f7a73;--terra:#a8421f;--maxw:1080px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 'Space Grotesk',system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--fluo);padding:8px 12px;z-index:99}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px}
+.brand{font:400 26px/1 'Instrument Serif',serif;text-decoration:none}
+.brand i{color:var(--red)}
+nav{display:flex;gap:20px;align-items:center;font-size:14px;flex-wrap:wrap}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.btn{display:inline-block;font:700 15px/1 'Space Grotesk',sans-serif;padding:14px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{background:var(--fluo);border-color:var(--ink);color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:wait}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.02}
+h1{font-size:clamp(52px,9vw,104px);letter-spacing:-.01em;max-width:11ch}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:12px}
+h3{font-size:28px}
+.lead{max-width:56ch;color:var(--muted);font-size:18px;margin:20px 0 28px}
+mark{background:var(--fluo);color:inherit;padding:0 .15em}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end;padding-top:56px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.cupos{border:2px solid var(--ink);padding:20px;background:var(--fluo)}
+.cupos b{font:400 56px/1 'Instrument Serif',serif;display:block}
+.sub{font-size:14px;color:var(--muted);max-width:60ch}
+/* hilo rojo */
+.hilo{list-style:none;margin-top:32px;border-left:4px solid var(--red);padding-left:28px;display:grid;gap:26px;max-width:680px}
+.hilo li{position:relative}
+.hilo li::before{content:"";position:absolute;left:-38px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:4px solid var(--red)}
+.hilo strong{display:block;font:400 26px/1.1 'Instrument Serif',serif}
+.hilo span{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.card{border:2px solid var(--ink);display:flex;flex-direction:column}
+.cover{aspect-ratio:148/210;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:2px solid var(--ink)}
+.cover small{font-size:12px}
+.cover .t{font-size:34px;line-height:1.05}
+.c-con{background:#111;color:#fff}.c-con .t{font-family:'Instrument Serif',serif}.c-con .t em{background:var(--red);font-style:normal;padding:0 .1em}
+.c-esc{background:#f2efe8;color:#1c1c1a}.c-esc .t{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;border-top:6px solid #88c9c3;padding-top:12px}
+.c-nos{background:#e7decb;color:#2b241d}.c-nos .t{font-family:'Special Elite',monospace;font-size:28px}
+.cbody{padding:20px;display:grid;gap:12px;flex:1;align-content:space-between}
+.cbody p{font-size:15px}
+.tag{font-size:13px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{padding:11px 14px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.box{border:2px solid var(--ink);padding:24px}
+.box ul{padding-left:18px;margin-top:10px;display:grid;gap:6px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;align-items:start}
+.big{font:400 64px/1 'Instrument Serif',serif}
+.big small{font:400 18px 'Space Grotesk',sans-serif;color:var(--muted)}
+/* form */
+form{display:grid;gap:22px;margin-top:32px;max-width:720px}
+fieldset{border:2px solid var(--ink);padding:20px;display:grid;gap:14px}
+legend{font:400 24px 'Instrument Serif',serif;padding:0 8px}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+.hint{font-size:13px;font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=url],select,textarea{font:inherit;width:100%;padding:12px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--red)}
+.hp{position:absolute;left:-9999px}
+.resumen{background:var(--fluo);border:2px solid var(--ink);padding:16px;font-size:15px}
+#status{display:none;padding:16px;border:2px solid var(--ink);background:#fff}
+#status.ok{border-color:var(--turq)}#status.err{border-color:var(--red)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font:400 24px 'Instrument Serif',serif}
+details p,details ul{margin-top:10px;color:var(--muted);max-width:68ch}
+details ul{padding-left:18px}
+footer{padding:36px 0;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.hero,.cards,.two,.price{grid-template-columns:1fr}.cover{aspect-ratio:auto;min-height:260px}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="bar">
+  <a class="brand" href="#inicio">Yachay<i>.</i> Ediciones de memoria</a>
+  <nav aria-label="Principal">
+    <a href="#como">Cómo funciona</a><a href="#modelos">Modelos</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a>
+    <a class="btn" href="#encargar">Encargar mi libro</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section id="inicio" class="hero wrap">
+  <div>
+    <h1>Tus fotos, hechas <mark>libro</mark>.</h1>
+    <p class="lead">Esas fotos que nunca llegaste a ordenar tienen una historia. La escribo, la diseño y la edito con vos: un libro con narrativa propia, estética cuidada y producción editorial real. Para un regalo, un cumpleaños, un homenaje o porque sí.</p>
+    <div class="actions"><a class="btn" href="#encargar">Encargar mi libro</a><a class="btn alt" href="#modelos">Ver los tres modelos</a></div>
+  </div>
+  <aside class="cupos" aria-label="Cupos">
+    <b><span data-fill="cupos"></span> cupos</b>
+    <p>Primera edición. Para tenerlo antes de las fiestas, recibo materiales hasta el <span data-fill="limite"></span>.</p>
+  </aside>
+</section>
+
+<section id="mas"><div class="wrap">
+  <h2>No es un álbum: es una publicación</h2>
+  <p class="sub">Un álbum acomoda fotos. Un libro les da contexto: qué pasó, quiénes estaban, por qué importa. Ese es el trabajo.</p>
+  <div class="cards">
+    <div class="box"><h3>Narrativa</h3><p>Escribo un relato a partir de lo que me contás y le doy a cada foto un lugar en la historia. Nadie tiene que saber escribir.</p></div>
+    <div class="box"><h3>Estética</h3><p>Tres lenguajes visuales con criterio de diseño editorial: tipografía, color, ritmo y espacios en blanco pensados para la historia.</p></div>
+    <div class="box"><h3>Producción editorial</h3><p>Maquetación, tapa con título propio, PDF con criterio de impresión y EPUB 3 validado. Lo que haría una editorial, a tu medida.</p></div>
+  </div>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <p class="sub">Vos ponés los recuerdos. El trabajo editorial es mío.</p>
+  <ol class="hilo">
+    <li><strong>Elegís edición y modelo, y contás la historia</strong><span>Completás el formulario y pegás el enlace de una carpeta privada de Drive con tus fotos. No necesitás saber escribir ni tenerlas ordenadas.</span></li>
+    <li><strong>Pagás la seña del 50%</strong><span>Con eso confirmo tu cupo y empiezo a trabajar. Te escribo por correo para coordinar.</span></li>
+    <li><strong>Recibís un borrador</strong><span>Un PDF de revisión, dentro de <span data-fill="borrador"></span> desde que tengo todo el material.</span></li>
+    <li><strong>Revisás y aprobás</strong><span>Una ronda de correcciones incluida: nombres, fechas, textos y composición.</span></li>
+    <li><strong>Saldo y entrega</strong><span>Al abonar el saldo recibís, por enlace privado, el PDF de impresión, el EPUB y las guías.</span></li>
+  </ol>
+</div></section>
+
+<section id="modelos"><div class="wrap">
+  <h2>Tres modelos, un mismo cuidado editorial</h2>
+  <p class="sub">Los tres cuestan lo mismo y están disponibles en ambas ediciones. Cambia el lenguaje visual, no la calidad. Los prototipos son una guía para estandarizar los pedidos: la estructura se repite, pero la narrativa, el título y las fotografías de cada libro son siempre personalizados.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="cover c-con"><small>Crónica de los días</small><div class="t">Los días que hicimos <em>casa</em></div></div>
+      <div class="cbody"><div><h3>Contemporánea</h3><p>Fotos en blanco y negro con un color que guía la mirada, ilustraciones que cruzan la doble página y tipografía variada.</p></div>
+      <div class="row"><a class="btn alt" href="yachay-contemporanea-16p-20fotos-v3.html" target="_blank" rel="noopener">Ver prototipo</a><button type="button" class="btn" data-pick="Contemporánea">Elegir</button></div></div>
+    </article>
+    <article class="card">
+      <div class="cover c-esc"><small>Edición Esencial</small><div class="t">Los días claros</div></div>
+      <div class="cbody"><div><h3>Esencial</h3><p>Composición limpia y mucho aire. La fotografía en primer plano, tipografía sobria y lectura contemplativa.</p></div>
+      <div class="row"><a class="btn alt" href="yachay-esencial-16p-20fotos-v2.html" target="_blank" rel="noopener">Ver prototipo</a><button type="button" class="btn" data-pick="Esencial">Elegir</button></div></div>
+    </article>
+    <article class="card">
+      <div class="cover c-nos"><small>Edición Nostalgia</small><div class="t">La memoria de los patios</div></div>
+      <div class="cbody"><div><h3>Nostalgia</h3><p>Estética de archivo familiar: papeles, anotaciones, fechas y texturas. Cálido y evocador.</p></div>
+      <div class="row"><a class="btn alt" href="yachay-nostalgia-rustica-16p-20fotos-sigil-ready.html" target="_blank" rel="noopener">Ver prototipo</a><button type="button" class="btn" data-pick="Nostalgia">Elegir</button></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="formatos"><div class="wrap">
+  <h2>Dos formatos, un solo libro</h2>
+  <div class="two">
+    <div class="box"><h3>PDF para imprimir</h3><p>A5 vertical (148 × 210 mm), páginas individuales, imágenes en resolución de impresión y tipografías incorporadas. Incluye guía de impresión.</p>
+      <ul><li>Interior: ilustración mate 120–150 g</li><li>Tapa: cartulina 250–300 g</li><li>Encuadernación sugerida: abrochado a caballete</li><li>Sin envíos: recibís los archivos por enlace privado e imprimís donde y cuando quieras</li></ul></div>
+    <div class="box"><h3>EPUB 3 para leer</h3><p>Libro navegable con la misma composición. Se lee en computadora con Thorium Reader (gratuito); en celulares y e-readers la visualización puede variar según la aplicación.</p>
+      <ul><li>Incluye una guía breve para instalar Thorium Reader y abrir el libro</li></ul></div>
+  </div>
+</div></section>
+
+<section id="precio"><div class="wrap">
+  <h2>Dos ediciones, precio de lanzamiento</h2>
+  <p class="sub">Elegís el tamaño de tu libro. Los tres modelos están disponibles en las dos ediciones.</p>
+  <div class="two">
+    <div class="box"><h3>Edición breve</h3><p class="big"><span data-fill="b_ars"></span></p><p class="sub">o <span data-fill="b_usd"></span> desde el exterior</p><ul id="lista_breve"></ul></div>
+    <div class="box"><h3>Edición completa</h3><p class="big"><span data-fill="c_ars"></span></p><p class="sub">o <span data-fill="c_usd"></span> desde el exterior</p><ul id="lista_completa"></ul></div>
+  </div>
+  <p class="sub" style="margin-top:20px">Seña del 50% para empezar; saldo antes de la entrega final. La impresión se abona aparte, a quien elijas. Cambios de historia o rediseños posteriores se cotizan aparte.</p>
+</div></section>
+
+<section id="encargar"><div class="wrap">
+  <h2>Encargar mi libro</h2>
+  <p class="sub">Las fotos <strong>no se adjuntan acá</strong>: las compartís en una carpeta privada de Google Drive y pegás el enlace en el segundo campo. Abajo, en preguntas frecuentes, te explico cómo.</p>
+  <form id="f" novalidate>
+    <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset><legend>1. Edición y modelo</legend>
+      <label>Edición<select id="edicion" name="edicion" required><option value="breve">Breve</option><option value="completa" selected>Completa</option></select></label>
+      <label>Elegí uno<select id="modelo" name="modelo" required><option value="">Seleccionar</option><option>Contemporánea</option><option>Esencial</option><option>Nostalgia</option></select></label>
+      <label>¿Desde dónde pagás?<select id="pais" name="pais" required><option value="AR">Argentina (pesos)</option><option value="EX">Exterior (dólares)</option></select></label>
+    </fieldset>
+    <fieldset><legend>2. Tu historia</legend>
+      <label>Para quién es el libro<input type="text" name="destinatario" required placeholder="Mi mamá, mis abuelos, mi pareja…"></label>
+      <label>¿Qué querés contar?<span class="hint">Qué momentos, lugares o personas aparecen y qué querés que se sienta al leerlo. Entre 3 y 6 líneas alcanzan.</span><textarea name="historia" required maxlength="1500"></textarea></label>
+      <label>Enlace a tu carpeta de Drive<span class="hint">Pegá acá el enlace de la carpeta con tus fotos. Tiene que estar compartida solo con mi correo.</span><input type="url" name="enlace" required placeholder="https://drive.google.com/…"></label>
+      <label>Título <span class="hint">Opcional. Si no lo tenés, lo propongo yo.</span><input type="text" name="titulo" maxlength="80"></label>
+    </fieldset>
+    <fieldset><legend>3. Contacto</legend>
+      <label>Nombre y apellido<input type="text" name="nombre" required autocomplete="name"></label>
+      <label>Correo electrónico<input type="email" name="email" required autocomplete="email"></label>
+    </fieldset>
+    <fieldset><legend>4. Privacidad</legend>
+      <label class="chk"><input type="checkbox" name="privacidad" required>Leí la <a href="#privacidad">política de privacidad</a> y acepto que mis datos y fotografías se usen solo para elaborar este libro.</label>
+      <label class="chk"><input type="checkbox" name="derechos" required>Tengo derecho a compartir estas fotografías. Si aparecen menores, declaro estar legitimado/a para autorizar su uso en este proyecto.</label>
+      <label class="chk"><input type="checkbox" name="portfolio">Opcional: quiero que Yachay pueda mostrar fragmentos de mi libro en su portfolio o en redes. Si no marcás esta casilla, no se muestra nada y tu encargo se hace igual.</label>
+    </fieldset>
+    <div class="resumen" id="resumen" aria-live="polite"></div>
+  <div class="box" id="pago">
+    <h3>Seña para reservar tu cupo</h3>
+    <p id="pagoAR" style="margin-top:8px">Alias de Mercado Pago: <strong><span data-fill="alias"></span></strong>, a nombre de <span data-fill="titular"></span>.</p>
+    <p>Monto de la seña: <strong id="montoSena"></strong></p>
+    <p class="sub" id="notaPago" style="margin:8px 0 14px"></p>
+    <div class="row" id="filaCopiar"><button type="button" class="btn alt" id="copiar">Copiar alias</button></div>
+    <p class="sub" id="pagoPie" style="margin-top:14px"></p>
+  </div>
+    <div><button class="btn" id="enviar" type="submit">Enviar pedido</button></div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<section id="privacidad"><div class="wrap">
+  <h2>Privacidad de tus fotos</h2>
+  <p class="sub">Las fotos familiares son material privado y se tratan así. Esta política es operativa y se apoya en la Ley 25.326 de Protección de Datos Personales y, cuando hay menores, en la Ley 26.061.</p>
+  <details><summary>Qué hago con tu material</summary><ul>
+    <li>Lo uso solo para producir el libro que contrataste. No lo uso para publicidad, ni para entrenar sistemas de inteligencia artificial, ni lo cedo a terceros.</li>
+    <li>Accedo yo sola. Las fotos se reciben en una carpeta privada de Google Drive compartida solo con mi cuenta, nunca por enlaces abiertos. Google guarda los archivos en servidores fuera de Argentina.</li>
+    <li>Si el pedido no se confirma con la seña, elimino tu material dentro de los <span data-fill="diasSinSena"></span> días.</li>
+    <li>No uso ningún libro ni fragmento como muestra sin tu autorización aparte, específica y voluntaria.</li></ul></details>
+  <details><summary>Cuánto tiempo lo conservo</summary><p>Elimino las fotografías originales y los archivos de trabajo dentro de los <span data-fill="dias"></span> días posteriores a la entrega final, salvo que acordemos otra cosa. Los registros administrativos y contables se conservan el tiempo que exige la ley.</p></details>
+  <details><summary>Fotografías de niñas, niños y adolescentes</summary><p>Se tratan con especial cuidado por su derecho a la intimidad, la imagen y su interés superior. Quien encarga declara estar legitimado para autorizar su uso.</p></details>
+  <details><summary>Tus derechos</summary><p>Podés pedir acceso, rectificación, actualización o supresión de tus datos escribiéndome a <span data-fill="contacto"></span>.</p></details>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cómo comparto mis fotos por Drive?</summary>
+    <ol style="margin:10px 0 0 18px;color:var(--muted);max-width:68ch;display:grid;gap:6px">
+      <li>En Google Drive, creá una carpeta nueva con tu apellido y nombre (el de quien contrata).</li>
+      <li>Subí las fotos originales, preferentemente en PNG. Evitá las reenviadas por WhatsApp: pierden calidad y no sirven para imprimir.</li>
+      <li>Si sabés los píxeles: para ocupar una página entera necesito unos 1750 × 2500 px como mínimo; para una doble página, unos 3500 × 2500 px. Si no lo sabés, subí el original igual: te aviso si alguna no alcanza.</li>
+      <li>Si tu foto original es JPG, mandala así: convertirla a PNG no mejora la calidad. Tampoco sirven las capturas de pantalla.</li>
+      <li>Clic derecho sobre la carpeta (en el celular, los tres puntos), Compartir.</li>
+      <li>Agregá <strong>marciagoroz@gmail.com</strong> con el rol de Lector.</li>
+      <li>En Acceso general dejá <strong>Restringido</strong>. No uses "Cualquier persona con el enlace".</li>
+      <li>Copiá el enlace de la carpeta y pegalo en el formulario, en el campo "Enlace a tu carpeta de Drive".</li>
+    </ol></details>
+  <details><summary>¿Me llega el libro impreso?</summary><p>No. Recibís archivos listos para imprimir en la imprenta o el lugar que elijas, con una guía para pedir papel y terminación.</p></details>
+  <details><summary>¿Puedo pedirlo desde otro país?</summary><p>Sí. Todo es digital. El precio se abona en dólares, con las condiciones de entrega equivalentes.</p></details>
+  <details><summary>¿Cuánto tarda?</summary><p>El primer borrador llega dentro de <span data-fill="borrador"></span> desde que tengo todo el material. Si es un regalo para las fiestas, enviá la información antes del <span data-fill="limite"></span> para llegar a tiempo. Si es para otra fecha, escribime y lo coordinamos.</p></details>
+  <details><summary>¿Puedo regalarlo entre varias personas?</summary><p>Sí. Quien encarga paga y coordina; podés dividir el costo entre quienes quieran sumarse.</p></details>
+  <details><summary>¿Y si quiero cambiar algo después de aprobar?</summary><p>La ronda de correcciones está incluida. Cambios de historia o rediseños posteriores se cotizan aparte.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">Yachay · Ediciones de memoria, de Marcia Goroz. <a href="https://www.instagram.com/yachay.li/" target="_blank" rel="noopener">@yachay.li</a>. Contacto: <span data-fill="contacto"></span></div></footer>
+
+<script>
+/* ===== CONFIGURACIÓN: lo único que tenés que tocar ===== */
+const CONFIG={
+  cupos:15, cierreFiestas:"2026-12-24T23:59:59", limite:"16 de diciembre", borrador:"72 horas hábiles", dias:30, diasSinSena:7,
+  sena:0.5,
+  ediciones:{
+    breve:{nombre:"Breve",AR:40000,EX:25,paginas:12,fotos:10,palabras:100},
+    completa:{nombre:"Completa",AR:60000,EX:37,paginas:16,fotos:20,palabras:250}
+  },
+  alias:"yachay.li", titular:"Marcia Goroz",
+  email:"marciagoroz@gmail.com", whatsapp:"", /* whatsapp: vacío a propósito; se coordina por correo */
+  endpoint:"https://script.google.com/macros/s/AKfycbxVZEFLXpf5RIcAF3ddgJbYZJNMJq5xLEu2ybxDrj6qLHRPVFyJ0vvJvMf9lI2842KePA/exec"
+};
+/* ======================================================= */
+const $=s=>document.querySelector(s);
+const fmt=(c,v)=>c==="AR"?"$ "+v.toLocaleString("es-AR"):"USD "+(v%1?v.toFixed(2).replace(".",","):v);
+const fill={cupos:CONFIG.cupos,limite:CONFIG.limite,borrador:CONFIG.borrador,dias:CONFIG.dias,diasSinSena:CONFIG.diasSinSena};
+if(new Date()>new Date(CONFIG.cierreFiestas)){
+  const a=document.querySelector(".cupos");
+  a.innerHTML="<b>Abierto</b><p>Pedidos todo el año. El plazo de entrega depende de la cantidad de encargos en curso.</p>";
+}
+const mail=CONFIG.email,wa=CONFIG.whatsapp;
+const contacto=[mail&&`<a href="mailto:${mail}">${mail}</a>`,wa&&`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`].filter(Boolean).join(" o ");
+Object.assign(fill,{alias:CONFIG.alias,titular:CONFIG.titular});
+document.querySelectorAll("[data-fill]").forEach(e=>{
+  if(e.dataset.fill==="contacto")e.innerHTML=contacto;else e.textContent=fill[e.dataset.fill];
+});
+$("#copiar").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(CONFIG.alias);e.target.textContent="Alias copiado"}
+  catch{e.target.textContent="Copialo a mano: "+CONFIG.alias}
+});
+
+const f=$("#f"),st=$("#status");
+function resumen(){
+  const c=$("#pais").value,ed=CONFIG.ediciones[$("#edicion").value],t=ed[c],m=$("#modelo").value||"sin elegir";
+  $("#montoSena").textContent=fmt(c,t*CONFIG.sena);
+  const ar=c==="AR";
+  $("#pagoAR").hidden=!ar;$("#filaCopiar").hidden=!ar;
+  $("#notaPago").textContent=ar?"":"Desde el exterior se paga por transferencia a una cuenta en dólares. Cuando envíes el pedido te escribo por correo con los datos de transferencia.";
+  $("#pagoPie").innerHTML=ar?"Podés pagarla antes o después de enviar el pedido. Mandá el comprobante respondiendo el correo de confirmación o escribiendo a "+contacto+".":"Mandá el comprobante respondiendo ese correo.";
+  $("#resumen").textContent=`Edición ${ed.nombre}, modelo: ${m}. Total: ${fmt(c,t)}. Seña (50%): ${fmt(c,t*CONFIG.sena)}, saldo: ${fmt(c,t*(1-CONFIG.sena))}.`;
+}
+const comun=["Tapa con título propio","PDF para imprimir + EPUB 3 + guías de impresión y de lectura","Una ronda de correcciones"];
+for(const [k,e] of Object.entries(CONFIG.ediciones)){
+  const pre=k==="breve"?"b":"c";
+  document.querySelectorAll(`[data-fill="${pre}_ars"]`).forEach(x=>x.textContent=fmt("AR",e.AR));
+  document.querySelectorAll(`[data-fill="${pre}_usd"]`).forEach(x=>x.textContent=fmt("EX",e.EX));
+  $("#lista_"+k).innerHTML=[e.paginas+" páginas","Hasta "+e.fotos+" fotografías","Relato de hasta "+e.palabras+" palabras",...comun].map(t=>"<li>"+t+"</li>").join("");
+  $('#edicion option[value="'+k+'"]').textContent=e.nombre+" ("+e.paginas+" págs. · hasta "+e.fotos+" fotos)";
+}
+f.addEventListener("input",resumen);resumen();
+
+document.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{
+  $("#modelo").value=b.dataset.pick;resumen();
+  $("#encargar").scrollIntoView();$("#modelo").focus();
+}));
+
+function say(msg,cls){st.className=cls;st.style.display="block";st.innerHTML=msg;st.scrollIntoView({block:"nearest"})}
+
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(f.web.value)return;                       // honeypot
+  if(!f.reportValidity())return;
+  const d=Object.fromEntries(new FormData(f).entries());
+  d.portfolio=f.portfolio.checked?"Sí":"No";
+  d.privacidad="Sí";d.derechos="Sí";d.enviado=new Date().toISOString();
+  if(CONFIG.endpoint.startsWith("REEMPLAZAR")){
+    say("El formulario todavía no está conectado a la planilla. Configurá <code>endpoint</code> en el script.","err");return;
+  }
+  const btn=$("#enviar");btn.disabled=true;
+  try{
+    await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
+    say(`Recibí tu pedido. Te escribo a <strong>${d.email.replace(/</g,"&lt;")}</strong> para confirmar el cupo. ${d.pais==="AR"?"Para reservarlo, pagá la seña con el alias de más arriba si todavía no lo hiciste.":"Con ese correo te envío los datos de transferencia en dólares para pagar la seña."} Si en 24 horas no tenés respuesta, escribime por <a href="https://www.instagram.com/yachay.li/">Instagram</a>.`,"ok");
+    f.reset();resumen();
+  }catch(err){
+    say("No se pudo enviar el pedido. Probá de nuevo o escribime por Instagram.","err");
+  }finally{btn.disabled=false}
+});
+</script>
+</body>
+</html>

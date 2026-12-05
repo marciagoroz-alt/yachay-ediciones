@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yachay · Ediciones de memoria — Libro Completo 16 Páginas (20 Fotografías)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #e5c400;
+      --circle-tint: rgba(229, 196, 0, 0.34);
+      --magenta: #eb1c74;
+      --cyan: #00a8cc;
+      --red: #d91e2a;
+      --emerald: #009e6d;
+      --electric-blue: #185adb;
+      --paper: #ffffff;
+      --ink: #111111;
+      --spine-ink: #141416;
+      --muted: #555555;
+      --page-w: 148mm;
+      --page-h: 210mm;
+      --spine-w: 10mm;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #17181b;
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 28px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 306mm;
+      background: #24262b;
+      color: #f4f4f4;
+      padding: 12px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .bar strong { color: var(--yellow); }
+
+    /* ============================================================
+       CUBIERTA EXTERIOR: CONTRATAPA + LOMO + TAPA
+       ============================================================ */
+    .full-cover-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--page-w) var(--spine-w) var(--page-w);
+      height: var(--page-h);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background: var(--yellow);
+    }
+
+    .panel-back,
+    .panel-front {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      background: var(--yellow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-spine {
+      position: relative;
+      width: var(--spine-w);
+      height: var(--page-h);
+      background: var(--spine-ink);
+      color: var(--yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12mm 0;
+    }
+
+    .spine-vertical-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .panel-front {
+      padding: 8mm 10mm 9mm 6mm;
+      justify-content: flex-start;
+      gap: 6mm;
+    }
+
+    .front-photo-box {
+      position: relative;
+      width: 100%;
+      height: 134mm;
+      overflow: hidden;
+    }
+
+    .front-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.35);
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .grid-circles {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      pointer-events: none;
+    }
+
+    .grid-circles .cell {
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-circles .dot {
+      width: 86%;
+      height: 86%;
+      border-radius: 50%;
+      background: var(--circle-tint);
+    }
+
+    .front-bottom-row {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr 0.75fr;
+      gap: 4mm;
+      align-items: end;
+      padding-top: 1mm;
+    }
+
+    .staggered-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.92;
+    }
+
+    .stagger-lo {
+      font-weight: 700;
+      font-size: 34pt;
+      letter-spacing: -0.045em;
+    }
+
+    .stagger-que-queda {
+      font-weight: 700;
+      font-size: 19pt;
+      letter-spacing: -0.03em;
+      padding-left: 6mm;
+      margin-top: 1mm;
+    }
+
+    .stagger-en-el-aire {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 22pt;
+      padding-left: 12mm;
+      margin-top: 1mm;
+    }
+
+    .front-subtitle {
+      font-weight: 600;
+      font-size: 10.5pt;
+      line-height: 1.18;
+      padding-bottom: 1.5mm;
+    }
+
+    .front-note {
+      font-family: 'Caveat', cursive;
+      font-size: 14pt;
+      line-height: 1.05;
+      transform: rotate(-1.5deg);
+      padding-bottom: 1.5mm;
+    }
+
+    .panel-back {
+      padding: 16mm 14mm 14mm 16mm;
+    }
+
+    .back-kicker {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.82;
+    }
+
+    .back-synopsis {
+      font-family: 'Instrument Serif', serif;
+      font-size: 14.5pt;
+      line-height: 1.35;
+      max-width: 112mm;
+    }
+
+    .back-meta-foot {
+      border-top: 1px solid rgba(17, 17, 17, 0.25);
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 8pt;
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       PLIEGOS INTERIORES (Págs. 01 a 16)
+       ============================================================ */
+    .spread {
+      position: relative;
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: var(--page-w) var(--page-w);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .spread::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0) 100%);
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      padding: 15mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Grilla sutil continua que atraviesa todo el pliego */
+    .subtle-grid {
+      position: absolute;
+      inset: 10mm 14mm;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .subtle-grid span {
+      border-right: 1px solid rgba(17, 17, 17, 0.05);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Banda continua limpia que cruza sin chocar con textos */
+    .cross-band {
+      position: absolute;
+      left: 14mm;
+      right: 14mm;
+      height: 2mm;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .cross-pill {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 2.5px 10px;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .kicker {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .two-col-story {
+      column-count: 2;
+      column-gap: 6mm;
+      font-family: 'Instrument Serif', serif;
+      font-size: 10.6pt;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    .two-col-story p {
+      margin-bottom: 3.6mm;
+      break-inside: avoid;
+    }
+
+    .folio {
+      position: absolute;
+      bottom: 8mm;
+      font-size: 7.5pt;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      z-index: 30;
+    }
+    .folio-l { left: 15mm; }
+    .folio-r { right: 15mm; }
+
+    /* Pliego 01-02 */
+    .palette-ribbon {
+      position: relative;
+      z-index: 15;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      height: 3.5mm;
+      margin: 2mm 0;
+    }
+    .swatch-yellow  { background: var(--yellow); }
+    .swatch-magenta { background: var(--magenta); }
+    .swatch-cyan    { background: var(--cyan); }
+    .swatch-red     { background: var(--red); }
+
+    .top-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6mm;
+    }
+
+    .collection-tag {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      background: var(--yellow);
+      padding: 2mm 3mm;
+      text-align: right;
+    }
+
+    .mini-stagger {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.94;
+      margin-top: 8mm;
+    }
+    .mini-lo { font-weight: 700; font-size: 32pt; letter-spacing: -0.04em; }
+    .mini-que { font-weight: 700; font-size: 18pt; letter-spacing: -0.03em; padding-left: 5.5mm; margin-top: 1mm; }
+    .mini-aire { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20.5pt; padding-left: 11mm; margin-top: 1mm; }
+
+    .legals-box {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 4mm;
+      font-size: 7.4pt;
+      line-height: 1.48;
+      color: #3a3a3a;
+    }
+    .legals-box p { margin-bottom: 2mm; }
+
+    .thanks-centered-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 2mm;
+    }
+    .thanks-note-card {
+      width: 88%;
+      background: var(--yellow);
+      padding: 5.5mm 6.5mm;
+      box-shadow: 4px 4px 0 var(--magenta);
+    }
+    .thanks-label {
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: block;
+      margin-bottom: 2mm;
+    }
+    .thanks-text {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 13.5pt;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .thanks-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 14pt;
+      margin-top: 2mm;
+      text-align: right;
+    }
+
+    .prologue-head {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 2mm;
+      margin-bottom: 4mm;
+    }
+    .prologue-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    /* Foto a página completa B/N */
+    .full-photo-page {
+      padding: 10mm;
+      justify-content: center;
+      align-items: center;
+    }
+    .full-photo-frame {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .full-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.2);
+      display: block;
+    }
+
+    /* Fotos viradas con marcos abiertos */
+    .tinted-block {
+      position: relative;
+      width: 85%;
+      height: 55mm;
+      margin: 0 auto;
+    }
+    .tinted-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .tinted-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.25);
+      display: block;
+    }
+    .tint-magenta .tinted-photo-wrap { background: var(--magenta); }
+    .tint-magenta .tinted-photo-wrap img { mix-blend-mode: screen; }
+    .tint-emerald .tinted-photo-wrap { background: var(--emerald); }
+    .tint-emerald .tinted-photo-wrap img { mix-blend-mode: screen; }
+    .tint-yellow .tinted-photo-wrap { background: var(--yellow); }
+    .tint-yellow .tinted-photo-wrap img { mix-blend-mode: multiply; }
+    .tint-blue .tinted-photo-wrap { background: var(--electric-blue); }
+    .tint-blue .tinted-photo-wrap img { mix-blend-mode: screen; }
+
+    .frame-overlap {
+      position: absolute;
+      border: 2.5px solid var(--ink);
+      pointer-events: none;
+      z-index: 12;
+    }
+    .overlap-magenta { border-color: var(--magenta); width: 58%; height: 22mm; bottom: -5mm; left: -6mm; }
+    .overlap-emerald { border-color: var(--emerald); width: 24mm; height: 55%; top: 18%; right: -5mm; }
+    .overlap-yellow  { border-color: #c9a600; width: 22mm; height: 62%; top: 12%; left: -5mm; }
+    .overlap-blue    { border-color: var(--electric-blue); width: 24mm; height: 58%; bottom: 10%; left: -5mm; }
+
+    /* Retícula de archivo */
+    .archive-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(4, 37mm);
+      gap: 3mm;
+    }
+    .photo-tile {
+      position: relative;
+      overflow: hidden;
+      background: #ece9e1;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.22);
+      display: block;
+    }
+    .color-tile {
+      padding: 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body { background: none; padding: 0; gap: 0; }
+      .bar { display: none; }
+      .full-cover-spread,
+      .spread { box-shadow: none; page-break-after: always; }
+      .spread::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <span><strong>YACHAY · EDICIONES DE MEMORIA</strong> — Colección Contemporánea · 16 páginas interiores + Cubierta · 20 fotografías</span>
+    <span><strong>Ctrl + P</strong> para exportar el PDF imprimible</span>
+  </div>
+
+  <!-- ============================================================
+       CUBIERTA EXTERIOR: CONTRATAPA + LOMO + TAPA (Foto #01)
+       ============================================================ -->
+  <section class="full-cover-spread" aria-label="Cubierta: Contratapa, Lomo y Tapa">
+    <div class="panel-back">
+      <div>
+        <p class="back-kicker">Edición 2026</p>
+      </div>
+
+      <p class="back-synopsis">
+        Entre las sobremesas largas, las mudanzas que acomodaron el cuerpo y los días que pasamos mirando hacia otro lado, este libro reúne lo que quisimos guardar antes de que se perdiera en el ruido diario. Una historia propia contada sin apuro, para volver a abrir cuando haga falta.
+      </p>
+
+      <div class="back-meta-foot">
+        <div>
+          <strong>Yachay · Ediciones de memoria</strong>
+        </div>
+        <div style="text-align:right; opacity: 0.8;">
+          <span>Tu lugar · Tu fecha</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-spine">
+      <span class="spine-vertical-text">Yachay</span>
+      <span class="spine-vertical-text">Lo que queda en el aire · 2026</span>
+      <span class="spine-vertical-text">N° 01</span>
+    </div>
+
+    <!-- TAPA (Foto #01 de 20) -->
+    <div class="panel-front">
+      <div class="front-photo-box">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Fotografía 01 - Portada" />
+        <div class="grid-circles">
+          <div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div>
+          <div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div>
+          <div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div>
+          <div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div>
+          <div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div><div class="cell"><span class="dot"></span></div>
+        </div>
+      </div>
+
+      <div class="front-bottom-row">
+        <div class="staggered-title">
+          <span class="stagger-lo">LO</span>
+          <span class="stagger-que-queda">que queda</span>
+          <span class="stagger-en-el-aire">en el aire</span>
+        </div>
+        <div class="front-subtitle">Crónica de los días<br />compartidos</div>
+        <div class="front-note">Edición 2026<br />por encargo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 01 – 02: PORTADILLA + LEGALES + AGRADECIMIENTO + PRÓLOGO
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 1 y 2">
+    <div class="subtle-grid">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- PÁGINA 01 -->
+    <div class="page">
+      <div class="content-layer">
+        <div class="top-meta-row">
+          <span class="kicker">Yachay · Ediciones de memoria</span>
+          <span class="collection-tag">Colección Contemporánea</span>
+        </div>
+
+        <div class="mini-stagger">
+          <span class="mini-lo">LO</span>
+          <span class="mini-que">que queda</span>
+          <span class="mini-aire">en el aire</span>
+        </div>
+      </div>
+
+      <div class="content-layer legals-box">
+        <p><strong>Edición y diseño:</strong> Yachay · Ediciones de memoria (Marcia Goroz).</p>
+        <p><strong>Privacidad y archivo:</strong> las fotografías y relatos pertenecen al ámbito privado de la persona contratante. Su tratamiento se rige por la confidencialidad y los principios de la Ley 25.326 y la Ley 26.061.</p>
+        <p style="margin-bottom: 0;"><strong>Derechos:</strong> ejemplar único de circulación personal; queda prohibida su reproducción comercial o difusión pública sin autorización expresa.</p>
+      </div>
+
+      <span class="folio folio-l">01</span>
+    </div>
+
+    <!-- PÁGINA 02 -->
+    <div class="page">
+      <div class="palette-ribbon" aria-hidden="true">
+        <span class="swatch-yellow"></span>
+        <span class="swatch-magenta"></span>
+        <span class="swatch-cyan"></span>
+        <span class="swatch-red"></span>
+      </div>
+
+      <div class="content-layer thanks-centered-wrap">
+        <div class="thanks-note-card">
+          <span class="thanks-label">Agradecimiento</span>
+          <p class="thanks-text">
+            “A quienes estuvieron cuando los días venían sin manual, pusieron la mesa sin mirar el reloj y convirtieron cada encuentro en un lugar propio.”
+          </p>
+          <p class="thanks-sign">— Para vos, en este cierre de año</p>
+        </div>
+      </div>
+
+      <div class="content-layer">
+        <div class="prologue-head">
+          <span class="prologue-title">Prólogo</span>
+        </div>
+
+        <div class="two-col-story">
+          <p>
+            Todo archivo personal empieza con imágenes sueltas: fotos guardadas a las apuradas, fechas que se mezclan y gestos que parecen mínimos hasta que pasa el tiempo y cobran otro peso.
+          </p>
+          <p>
+            Este libro no busca ordenar los días como un inventario frío, sino devolverles cuerpo y relato. Detenerse en lo que quedó en los bordes del encuadre, en las conversaciones largas y en esa forma única de habitar el tiempo compartido.
+          </p>
+        </div>
+      </div>
+
+      <span class="folio folio-r">02</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 03 – 04: FOTO COMPLETA (#02) + RELATO A DOS COLUMNAS
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 3 y 4">
+    <div class="page full-photo-page">
+      <div class="full-photo-frame">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85" alt="Fotografía 02 - Escena grupal" />
+      </div>
+      <span class="folio folio-l" style="background: rgba(255,255,255,0.88); padding: 1px 4px;">03</span>
+    </div>
+
+    <div class="page" style="padding: 18mm 16mm; justify-content: flex-start;">
+      <div class="two-col-story" style="font-size: 10.6pt;">
+        <p>
+          Esta escena ocurrió un domingo cualquiera, sin aniversario ni excusa formal. Habíamos llegado tarde, con comida de sobra y la certeza de que nadie iba a mirar el reloj hasta bien entrada la noche.
+        </p>
+        <p>
+          En la foto todos parecen mirar hacia el mismo punto, pero lo que de verdad sostiene el cuadro es lo que pasaba un segundo antes: las sillas arrastradas para hacer lugar, la charla cruzada de punta a punta y esa sensación de pertenencia que no necesita explicación.
+        </p>
+        <p style="font-style: italic; text-align: right; margin-top: 4mm; color: var(--muted);">
+          — Archivo de sobremesa
+        </p>
+      </div>
+      <span class="folio folio-r">04</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 05 – 06: FOTOS VIRADAS (#03 y #04) + GRILLA CRUZADA
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 5 y 6">
+    <div class="subtle-grid">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="cross-band" style="top: 98mm; background: var(--emerald); opacity: 0.28;"></div>
+    <span class="cross-pill" style="top: 98mm; background: var(--emerald); color: #fff;">Secuencia I</span>
+
+    <!-- PÁGINA 05 (Foto #03) -->
+    <div class="page">
+      <div class="content-layer tinted-block tint-magenta" style="margin-top: 4mm;">
+        <div class="tinted-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Fotografía 03 - Virado magenta" />
+        </div>
+        <span class="frame-overlap overlap-magenta"></span>
+      </div>
+
+      <div class="content-layer two-col-story" style="font-size: 10pt;">
+        <p>
+          El color acá funciona como subrayado: marca el instante exacto en que una noche común cambia de temperatura y se vuelve inolvidable.
+        </p>
+        <p>
+          No hace falta explicar quién dijo qué; alcanza con ver cómo se inclinan los cuerpos hacia el centro de la conversación.
+        </p>
+      </div>
+      <span class="folio folio-l">05</span>
+    </div>
+
+    <!-- PÁGINA 06 (Foto #04) -->
+    <div class="page">
+      <div class="content-layer two-col-story" style="font-size: 10pt;">
+        <p>
+          Al cruzar el pliegue, la mirada descansa en otro registro: menos ruido, más observación, pero sosteniendo el mismo hilo conductor.
+        </p>
+        <p>
+          Cada encuadre abierto deja entrar aire alrededor de la imagen para que el recuerdo no quede encerrado en un marco rígido.
+        </p>
+      </div>
+
+      <div class="content-layer tinted-block tint-emerald" style="margin-bottom: 4mm;">
+        <div class="tinted-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" alt="Fotografía 04 - Virado esmeralda" />
+        </div>
+        <span class="frame-overlap overlap-emerald"></span>
+      </div>
+      <span class="folio folio-r">06</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 07 – 08: CRÓNICA CENTRAL + SECUENCIA (#05 - #08)
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 7 y 8">
+    <div class="subtle-grid">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="cross-band" style="top: 122mm; background: var(--magenta); opacity: 0.25;"></div>
+    <span class="cross-pill" style="top: 122mm; background: var(--magenta); color: #fff;">El desvío</span>
+
+    <!-- PÁGINA 07 -->
+    <div class="page">
+      <div class="content-layer" style="border-bottom: 1.5px solid var(--ink); padding-bottom: 2.5mm;">
+        <h2 style="font-size: 14pt; font-weight: 700; letter-spacing: -0.02em;">Cuando el plan se desarmó</h2>
+      </div>
+
+      <div class="content-layer two-col-story">
+        <p>
+          Nadie anota el día exacto en que una mudanza o un cambio de rutina deja de ser provisional. Al principio hay cajas sin abrir, un vaso que no aparece y la sensación de estar actuando en un escenario prestado.
+        </p>
+        <p>
+          Después pasa algo más silencioso: la luz de la tarde entra por otro lado, alguien deja una llave en el mismo sitio de siempre y los espacios empiezan a reconocernos antes de que terminemos de acomodarlos.
+        </p>
+      </div>
+
+      <div class="content-layer" style="display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; height:42mm;">
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80" alt="Fotografía 05" /></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=600&q=80" alt="Fotografía 06" /></div>
+      </div>
+      <span class="folio folio-l">07</span>
+    </div>
+
+    <!-- PÁGINA 08 -->
+    <div class="page">
+      <div class="content-layer" style="display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; height:42mm;">
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Fotografía 07" /></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Fotografía 08" /></div>
+      </div>
+
+      <div class="content-layer" style="border-bottom: 1.5px solid var(--ink); padding-bottom: 2.5mm;">
+        <h2 style="font-size: 14pt; font-weight: 700; letter-spacing: -0.02em;">Lo que queda fuera de cuadro</h2>
+      </div>
+
+      <div class="content-layer two-col-story">
+        <p>
+          Las fotografías suelen quedarse con el instante limpio, como si el resto del día no hubiera existido. Pero una historia se sostiene en los bordes: en la charla antes de salir, en el café que se enfrió mientras hablábamos.
+        </p>
+        <p>
+          Reunir estas páginas no busca fabricar una postal sin fisuras, sino devolverle espesor a un tramo del año que valió la pena atravesar entero.
+        </p>
+      </div>
+      <span class="folio folio-r">08</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 09 – 10: MOSAICO DE ARCHIVO (#09 - #16) + RELATO
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 9 y 10">
+    <div class="subtle-grid">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- PÁGINA 09: Mosaico 8 fotos (#09 a #16) + 4 bloques de color -->
+    <div class="page" style="justify-content: center;">
+      <div class="content-layer archive-grid-8">
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80" alt="Fotografía 09" /></div>
+        <div class="color-tile" style="background: var(--yellow);"><span class="kicker" style="color:var(--ink);">I</span><span style="font-weight:700; font-size:8.5pt;">Los comienzos</span></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" alt="Fotografía 10" /></div>
+
+        <div class="color-tile" style="background: var(--magenta); color:#fff;"><span class="kicker" style="color:#fff;">II</span><span style="font-weight:700; font-size:8.5pt;">Escapadas</span></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt="Fotografía 11" /></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80" alt="Fotografía 12" /></div>
+
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Fotografía 13" /></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=500&q=80" alt="Fotografía 14" /></div>
+        <div class="color-tile" style="background: var(--cyan); color:#fff;"><span class="kicker" style="color:#fff;">III</span><span style="font-weight:700; font-size:8.5pt;">Invierno</span></div>
+
+        <div class="color-tile" style="background: var(--red); color:#fff;"><span class="kicker" style="color:#fff;">IV</span><span style="font-weight:700; font-size:8.5pt;">Encuentros</span></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=500&q=80" alt="Fotografía 15" /></div>
+        <div class="photo-tile"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80" alt="Fotografía 16" /></div>
+      </div>
+      <span class="folio folio-l">09</span>
+    </div>
+
+    <!-- PÁGINA 10 -->
+    <div class="page" style="justify-content: center; gap: 6mm;">
+      <div class="content-layer">
+        <p class="kicker" style="margin-bottom: 3mm; color: var(--ink);">Bitácora visual</p>
+        <div class="two-col-story">
+          <p>
+            Cuando las imágenes se agrupan en retícula, aparece un ritmo distinto: ya no importa la toma aislada sino la secuencia completa de gestos, lugares y caras que se repiten.
+          </p>
+          <p>
+            Los bloques de color funcionan como separadores de estación para que el ojo descanse y vuelva a entrar en la historia con otra velocidad.
+          </p>
+        </div>
+      </div>
+      <span class="folio folio-r">10</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 11 – 12: SEGUNDA FOTO COMPLETA (#17) + TEXTO DOS COLUMNAS
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 11 y 12">
+    <div class="page full-photo-page">
+      <div class="full-photo-frame">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85" alt="Fotografía 17 - Escena completa" />
+      </div>
+      <span class="folio folio-l" style="background: rgba(255,255,255,0.88); padding: 1px 4px;">11</span>
+    </div>
+
+    <div class="page" style="padding: 18mm 16mm; justify-content: flex-start;">
+      <div class="two-col-story" style="font-size: 10.6pt;">
+        <p>
+          Hay viajes cortos que duran meses en la conversación. Bastó una tarde de ruta, un termo compartido y tres paradas improvisadas para que ese día quedara marcado aparte.
+        </p>
+        <p>
+          Mirar esta toma a página entera devuelve exactamente el aire de esa hora: el cansancio liviano, la risa sin filtro y la certeza de estar en el lugar indicado.
+        </p>
+        <p style="font-style: italic; text-align: right; margin-top: 4mm; color: var(--muted);">
+          — Ruta y regreso
+        </p>
+      </div>
+      <span class="folio folio-r">12</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 13 – 14: FOTOS VIRADAS (#18 y #19) + RELATO FINAL
+       (Se liberó espacio y se corrigió la superposición)
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 13 y 14">
+    <div class="subtle-grid">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <!-- La línea atraviesa limpia a la altura media de la página (106mm) -->
+    <div class="cross-band" style="top: 106mm; background: var(--electric-blue); opacity: 0.25;"></div>
+    <span class="cross-pill" style="top: 106mm; background: var(--electric-blue); color: #fff;">Cierre</span>
+
+    <!-- PÁGINA 13 (Foto #18 arriba + texto abajo, dejando el medio libre para la línea) -->
+    <div class="page" style="justify-content: space-between; padding-top: 16mm; padding-bottom: 18mm;">
+      <div class="content-layer tinted-block tint-yellow" style="height: 62mm;">
+        <div class="tinted-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Fotografía 18 - Virado amarillo" />
+        </div>
+        <span class="frame-overlap overlap-yellow"></span>
+      </div>
+
+      <div class="content-layer two-col-story" style="font-size: 10.2pt;">
+        <p>
+          Ningún año se cierra del todo en diciembre: apenas cambia de cuaderno y deja marcas para saber por dónde pasamos.
+        </p>
+        <p>
+          Lo que queda escrito acá funciona como punto de apoyo para lo que viene.
+        </p>
+      </div>
+      <span class="folio folio-l">13</span>
+    </div>
+
+    <!-- PÁGINA 14 (Texto arriba + Foto #19 abajo, evitando superposición y manteniendo el aire) -->
+    <div class="page" style="justify-content: space-between; padding-top: 18mm; padding-bottom: 16mm;">
+      <div class="content-layer two-col-story" style="font-size: 10.2pt;">
+        <p>
+          Al final, editar una historia propia es decidir qué merece ser leído con calma cuando pase el tiempo.
+        </p>
+        <p>
+          Estas dieciséis páginas guardan exactamente eso: la prueba tangible de un tiempo compartido.
+        </p>
+      </div>
+
+      <div class="content-layer tinted-block tint-blue" style="height: 62mm;">
+        <div class="tinted-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Fotografía 19 - Virado azul" />
+        </div>
+        <span class="frame-overlap overlap-blue"></span>
+      </div>
+      <span class="folio folio-r">14</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLIEGO PÁGS. 15 – 16: ÚLTIMO RETRATO (#20) Y COLOFÓN EN HOJA APARTE
+       ============================================================ -->
+  <section class="spread" aria-label="Páginas 15 y 16">
+    <div class="subtle-grid">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- PÁGINA 15: Fotografía #20 de cierre + nota breve -->
+    <div class="page" style="justify-content: center; align-items: center; gap: 6mm;">
+      <div class="content-layer photo-tile" style="width: 78%; height: 92mm;">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Fotografía 20 - Retrato final" />
+      </div>
+      <p class="content-layer" style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 12pt; color: var(--muted);">
+        “Queda la historia abierta para las próximas páginas.”
+      </p>
+      <span class="folio folio-l">15</span>
+    </div>
+
+    <!-- PÁGINA 16: COLOFÓN EDITORIAL INDEPENDIENTE -->
+    <div class="page" style="justify-content: space-between; padding-top: 22mm; padding-bottom: 18mm;">
+      <div class="content-layer">
+        <div class="palette-ribbon" aria-hidden="true" style="width: 45%; margin-bottom: 6mm;">
+          <span class="swatch-yellow"></span>
+          <span class="swatch-magenta"></span>
+          <span class="swatch-cyan"></span>
+          <span class="swatch-red"></span>
+        </div>
+        <p class="kicker" style="color: var(--ink);">Yachay · Ediciones de memoria</p>
+      </div>
+
+      <div class="content-layer" style="border-top: 1.5px solid var(--ink); padding-top: 5mm; font-size: 8pt; line-height: 1.6; color: #3a3a3a; max-width: 105mm;">
+        <p style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink); margin-bottom: 3mm;">
+          Colofón
+        </p>
+        <p>
+          Este libro fue editado, compuesto y maquetado por <strong>Yachay · Ediciones de memoria</strong>.
+        </p>
+        <p style="margin-top: 3mm;">
+          Se terminó de producir en diciembre de 2026, como ejemplar único de archivo personal.
+        </p>
+      </div>
+
+      <span class="folio folio-r">16</span>
+    </div>
+  </section>
+
+</body>
+</html>
