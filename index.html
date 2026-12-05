@@ -86,6 +86,61 @@ footer{padding:36px 0;font-size:14px;color:var(--muted)}
 @media(max-width:860px){.hero,.cards,.two,.price{grid-template-columns:1fr}.cover{aspect-ratio:auto;min-height:260px}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Estética collage editorial ===== */
+:root{--cobalt:#1f3fd9;--yellow:#f2ea3d;--pink:#f06aa0;--fluo:#f2ea3d}
+section{border-bottom:0}
+header{background:var(--ink);color:#fff;border-bottom:0}
+header .brand,header nav a{color:#fff}header .brand i{color:var(--yellow)}
+header nav a.btn{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+header nav a.btn:hover{background:#fff;border-color:#fff}
+header :focus-visible{outline-color:var(--yellow)}
+h1{max-width:9ch}
+.hero{padding-top:64px;padding-bottom:72px;align-items:center}
+.collage{position:relative;aspect-ratio:4/5;width:100%;max-width:440px;justify-self:end}
+.collage .bar{position:absolute;left:-10%;top:34%;width:75%;height:20%;background:var(--yellow)}
+.collage .circ{position:absolute;right:-4%;top:-4%;width:36%;aspect-ratio:1;border-radius:50%;background:var(--red);z-index:2}
+.collage .ph{position:absolute;inset:6% 6% 0 16%;background:#222 center/cover;filter:grayscale(1) contrast(1.15)}
+.collage .ph2{position:absolute;left:0;top:12%;width:34%;aspect-ratio:1;background:#444 center/cover;filter:grayscale(1) contrast(1.1);border:4px solid var(--paper);z-index:1}
+.collage .recorte{position:absolute;left:10%;bottom:0;height:88%;z-index:2;object-fit:contain}
+.collage .cupos{position:absolute;left:-4%;bottom:5%;width:64%;transform:rotate(-3deg);background:var(--pink);z-index:3;padding:14px}
+.cupos b{font-size:44px}.cupos p{font-size:13px;line-height:1.35}
+#mas{background:var(--yellow)}#mas .sub,#formatos .sub{color:var(--ink)}
+#modelos{background:var(--cobalt);color:#fff}#modelos .sub,#precio .sub{color:#fff}
+.card,.box{background:#fff;color:var(--ink)}.box .sub{color:var(--muted)!important}
+#formatos{background:var(--pink)}
+#precio{background:var(--ink);color:#fff}
+#precio h2{color:var(--yellow)}
+.card{border-color:var(--ink)}
+.collage .ph{left:16%;top:6%;width:78%;height:94%;background:none;filter:none;inset:auto;display:block}
+.collage .ph2{left:0;top:12%;width:34%;height:auto;aspect-ratio:1;filter:none;display:block;background:none}
+.hero{grid-template-columns:1.05fr .95fr}
+.collage .ph2{left:auto;right:-5%;top:auto;bottom:9%;width:38%}
+.collage .cupos{left:-6%;top:auto;bottom:5%;width:56%}
+.collage .bar{top:58%}
+.collage .cut{position:absolute;object-fit:contain;object-position:bottom;display:block}
+.collage .cut1{left:16%;top:6%;width:78%;height:94%;z-index:1}
+.collage .cut2{right:-5%;bottom:9%;width:38%;aspect-ratio:1;z-index:2}
+.con-foto .fig{display:none}
+/* ===== paneles de collage ===== */
+:root{--teal:#2fb8a3}
+.panel{position:absolute;left:14%;top:6%;width:80%;height:94%;overflow:hidden;background:var(--teal)}
+.panel.blue{background:var(--cobalt)}.panel.pinkp{background:var(--pink)}
+.panel img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:auto;z-index:2}
+.panel .hl{position:absolute;left:0;right:0;top:36%;height:9px;background:var(--paper);z-index:1}
+.panel .dg{position:absolute;left:-10%;top:84%;width:140%;height:7px;background:var(--paper);transform:rotate(-30deg);transform-origin:left center;z-index:1}
+.panel.side{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/5;border:3px solid var(--ink)}
+.collage .badge{position:absolute;right:-9%;top:-8%;width:44%;z-index:4}
+.badge .giro{transform-box:fill-box;transform-origin:center;animation:giro 40s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.badge .giro{animation:none}}
+.side-head{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:end}
+.como-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center;margin-top:32px}
+.como-grid .hilo{margin-top:0}
+@media(max-width:860px){.side-head,.como-grid{grid-template-columns:1fr}.panel.side{max-width:280px}}
+main section{overflow-x:clip}
+@media(max-width:600px){header nav a:not(.btn){display:none}.brand{font-size:22px}.bar{padding:10px 16px}.btn{padding:12px 16px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.collage{justify-self:start;max-width:380px;margin-top:20px}}
 </style>
 </head>
 <body>
@@ -105,15 +160,23 @@ footer{padding:36px 0;font-size:14px;color:var(--muted)}
     <p class="lead">Esas fotos que nunca llegaste a ordenar tienen una historia. La escribo, la diseño y la edito con vos: un libro con narrativa propia, estética cuidada y producción editorial real. Para un regalo, un cumpleaños, un homenaje o porque sí.</p>
     <div class="actions"><a class="btn" href="#encargar">Encargar mi libro</a><a class="btn alt" href="#modelos">Ver los tres modelos</a></div>
   </div>
-  <aside class="cupos" aria-label="Cupos">
+  <div class="collage">
+    <span class="bar"></span>
+    <div class="panel teal"><span class="hl"></span><span class="dg"></span><img src="collage-1.png" alt="Mujer con cabeza de búho"></div>
+    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="56" fill="#d91e2a"/>
+      <defs><path id="anillo" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>
+      <g class="giro"><text font-size="15" font-weight="700" letter-spacing="1.5" fill="#0f0f10"><textPath href="#anillo" textLength="505" lengthAdjust="spacing">UNA HISTORIA PROPIA · DOS FORMATOS · UN LIBRO ·</textPath></text></g></svg>
+    <aside class="cupos" aria-label="Cupos">
     <b><span data-fill="cupos"></span> cupos</b>
     <p>Primera edición. Para tenerlo antes de las fiestas, recibo materiales hasta el <span data-fill="limite"></span>.</p>
   </aside>
+  </div>
 </section>
 
 <section id="mas"><div class="wrap">
-  <h2>No es un álbum: es una publicación</h2>
-  <p class="sub">Un álbum acomoda fotos. Un libro les da contexto: qué pasó, quiénes estaban, por qué importa. Ese es el trabajo.</p>
+  <div class="side-head"><div><h2>No es un álbum: es una publicación</h2>
+  <p class="sub">Un álbum acomoda fotos. Un libro les da contexto: qué pasó, quiénes estaban, por qué importa. Ese es el trabajo.</p></div>
+  <div class="panel side blue"><span class="hl"></span><span class="dg"></span><img src="collage-2.png" alt="Persona con cabeza de pez"></div></div>
   <div class="cards">
     <div class="box"><h3>Narrativa</h3><p>Escribo un relato a partir de lo que me contás y le doy a cada foto un lugar en la historia. Nadie tiene que saber escribir.</p></div>
     <div class="box"><h3>Estética</h3><p>Tres lenguajes visuales con criterio de diseño editorial: tipografía, color, ritmo y espacios en blanco pensados para la historia.</p></div>
@@ -124,13 +187,14 @@ footer{padding:36px 0;font-size:14px;color:var(--muted)}
 <section id="como"><div class="wrap">
   <h2>Cómo funciona</h2>
   <p class="sub">Vos ponés los recuerdos. El trabajo editorial es mío.</p>
-  <ol class="hilo">
+  <div class="como-grid"><ol class="hilo">
     <li><strong>Elegís edición y modelo, y contás la historia</strong><span>Completás el formulario y pegás el enlace de una carpeta privada de Drive con tus fotos. No necesitás saber escribir ni tenerlas ordenadas.</span></li>
     <li><strong>Pagás la seña del 50%</strong><span>Con eso confirmo tu cupo y empiezo a trabajar. Te escribo por correo para coordinar.</span></li>
     <li><strong>Recibís un borrador</strong><span>Un PDF de revisión, dentro de <span data-fill="borrador"></span> desde que tengo todo el material.</span></li>
     <li><strong>Revisás y aprobás</strong><span>Una ronda de correcciones incluida: nombres, fechas, textos y composición.</span></li>
     <li><strong>Saldo y entrega</strong><span>Al abonar el saldo recibís, por enlace privado, el PDF de impresión, el EPUB y las guías.</span></li>
   </ol>
+  <div class="panel side pinkp"><span class="hl"></span><span class="dg"></span><img src="collage-3.png" alt="Mujer con cabeza de zorro"></div></div>
 </div></section>
 
 <section id="modelos"><div class="wrap">
@@ -322,7 +386,7 @@ f.addEventListener("submit",async e=>{
   const btn=$("#enviar");btn.disabled=true;
   try{
     await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
-    say(`Recibí tu pedido. Te escribo a <strong>${d.email.replace(/</g,"&lt;")}</strong> para confirmar el cupo. ${d.pais==="AR"?"Para reservarlo, pagá la seña con el alias de más arriba si todavía no lo hiciste.":"Con ese correo te envío los datos de transferencia en dólares para pagar la seña."} Si en 24 horas no tenés respuesta, escribime por <a href="https://www.instagram.com/yachay.li/">Instagram</a>.`,"ok");
+    say(`Recibí tu pedido. Te voy a escribir desde <strong>${CONFIG.email}</strong> a tu correo (<strong>${d.email.replace(/</g,"&lt;")}</strong>) para confirmar el cupo. Si no lo ves, revisá la carpeta de spam. ${d.pais==="AR"?"Para reservarlo, pagá la seña con el alias de más arriba si todavía no lo hiciste.":"Con ese correo te envío los datos de transferencia en dólares para pagar la seña."} Si en 24 horas no tenés respuesta, escribime a ${CONFIG.email} o por <a href="https://www.instagram.com/yachay.li/">Instagram</a>.`,"ok");
     f.reset();resumen();
   }catch(err){
     say("No se pudo enviar el pedido. Probá de nuevo o escribime por Instagram.","err");
