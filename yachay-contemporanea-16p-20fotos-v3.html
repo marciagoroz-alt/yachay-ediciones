@@ -54,12 +54,12 @@
     .bar strong { color: var(--yellow); }
 
     /* ============================================================
-       CUBIERTA EXTERIOR: CONTRATAPA + LOMO + TAPA
+       CUBIERTA EXTERIOR: CONTRATAPA + TAPA (engrapado: sin lomo)
        ============================================================ */
     .full-cover-spread {
       position: relative;
       display: grid;
-      grid-template-columns: var(--page-w) var(--spine-w) var(--page-w);
+      grid-template-columns: var(--page-w) var(--page-w);
       height: var(--page-h);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       background: var(--yellow);
@@ -535,7 +535,7 @@
   </div>
 
   <!-- ============================================================
-       CUBIERTA EXTERIOR: CONTRATAPA + LOMO + TAPA (Foto #01)
+       CUBIERTA EXTERIOR: CONTRATAPA + TAPA (engrapado: sin lomo) (Foto #01)
        ============================================================ -->
   <section class="full-cover-spread" aria-label="Cubierta: Contratapa, Lomo y Tapa">
     <div class="panel-back">
@@ -555,12 +555,6 @@
           <span>Tu lugar · Tu fecha</span>
         </div>
       </div>
-    </div>
-
-    <div class="panel-spine">
-      <span class="spine-vertical-text">Yachay</span>
-      <span class="spine-vertical-text">Lo que queda en el aire · 2026</span>
-      <span class="spine-vertical-text">N° 01</span>
     </div>
 
     <!-- TAPA (Foto #01 de 20) -->
