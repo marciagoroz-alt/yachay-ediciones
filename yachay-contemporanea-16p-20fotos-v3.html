@@ -525,9 +525,23 @@
       .spread { box-shadow: none; page-break-after: always; }
       .spread::after { display: none; }
     }
-  </style>
+  
+    /* ===== VISOR EN PANTALLAS CHICAS (solo pantalla; quitar este bloque y el script al armar el EPUB) ===== */
+    .visor-tip{display:none;color:#d8d2c4;font:13px/1.4 sans-serif;text-align:center;max-width:90vw}
+    @media screen and (max-width:900px){.visor-tip{display:block}}
+    @media screen{body{overflow-x:hidden}.fit{overflow:hidden;position:relative;flex:none;box-shadow:0 24px 60px rgba(0,0,0,.6)}.fit>.spread,.fit>.full-cover-spread{transform-origin:0 0;flex:none;box-shadow:none}}
+    @media print{.fit{width:auto!important;height:auto!important;overflow:visible!important;box-shadow:none!important}.fit>.spread,.fit>.full-cover-spread{transform:none!important}.visor-tip{display:none!important}}
+
+    /* ===== MODO MUESTRA (solo cuando está publicado en la web; en tu compu sigue todo igual) ===== */
+    body.publicado .bar span:last-child{display:none}
+    body.publicado{-webkit-user-select:none;user-select:none}
+    body.publicado img{-webkit-user-drag:none;pointer-events:none}
+    @media print{body.publicado>*{display:none!important}}
+</style>
 </head>
 <body>
+<p class="visor-tip">Estás viendo cada pliego completo, reducido. Girá el celular o ampliá con dos dedos para ver el detalle.</p>
+
 
   <div class="bar">
     <span><strong>YACHAY · EDICIONES DE MEMORIA</strong> — Colección Contemporánea · 16 páginas interiores + Cubierta · 20 fotografías</span>
@@ -971,5 +985,37 @@
     </div>
   </section>
 
+<script>
+/* ===== VISOR EN PANTALLAS CHICAS: escala cada pliego al ancho del dispositivo (solo pantalla) ===== */
+(function(){
+  function ajustar(){
+    var disp=document.documentElement.clientWidth-32;
+    document.querySelectorAll('.spread,.full-cover-spread').forEach(function(el){
+      var wrap=el.parentNode;
+      if(!wrap.classList.contains('fit')){
+        el.style.transform='none'; el.style.width='';
+        var w0=el.offsetWidth; el.style.width=w0+'px';
+        wrap=document.createElement('div'); wrap.className='fit'; el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
+      }
+      var w=parseFloat(el.style.width), h=el.offsetHeight, s=Math.min(1,disp/w);
+      el.style.transform='scale('+s+')'; wrap.style.width=(w*s)+'px'; wrap.style.height=(h*s)+'px';
+    });
+  }
+  window.addEventListener('load',ajustar); window.addEventListener('resize',ajustar);
+  window.addEventListener('afterprint',ajustar);
+})();
+</script>
+<script>
+/* ===== MODO MUESTRA: desalienta imprimir, guardar o copiar cuando se ve en la web ===== */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  document.body.classList.add('publicado');
+  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+  document.addEventListener('dragstart',function(e){e.preventDefault()});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&['p','s','u'].indexOf(e.key.toLowerCase())>-1)e.preventDefault();
+  });
+})();
+</script>
 </body>
 </html>

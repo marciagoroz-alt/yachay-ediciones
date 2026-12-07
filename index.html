@@ -12,10 +12,16 @@
 <meta property="og:description" content="Tus fotos, hechas libro. Narrativa, diseño editorial y producción: PDF para imprimir y EPUB 3.">
 <meta property="og:url" content="https://marciagoroz-alt.github.io/yachay-ediciones/">
 <meta property="og:image" content="https://marciagoroz-alt.github.io/yachay-ediciones/og-yachay.jpg">
+<meta property="og:image:secure_url" content="https://marciagoroz-alt.github.io/yachay-ediciones/og-yachay.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Yachay, álbum libro: mujer con cabeza de búho sobre fondo turquesa">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yachay · Álbum libro">
+<meta name="twitter:description" content="Tus fotos, hechas libro. Narrativa, diseño editorial y producción: PDF para imprimir y EPUB 3.">
+<meta name="twitter:image" content="https://marciagoroz-alt.github.io/yachay-ediciones/og-yachay.jpg">
+<link rel="image_src" href="https://marciagoroz-alt.github.io/yachay-ediciones/og-yachay.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2ea3d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23d91e2a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,6 +161,15 @@ h1{max-width:9ch}
 .panel .dg.rev{top:8%;left:-10%;transform:rotate(28deg);z-index:1}
 .panel .hl.thin{top:60%;height:4px}
 @media(min-width:861px){.side-head{grid-template-columns:260px 1fr}.side-head .panel{order:-1}}
+.btn .spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:giroB .7s linear infinite}
+.btn.cargando .spin{display:inline-block}
+@keyframes giroB{to{transform:rotate(360deg)}}
+fieldset.ok legend::after{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-left:10px;border-radius:50%;background:#1e8e4e;color:#fff;font:700 13px/1 'Space Grotesk',sans-serif;vertical-align:3px;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.tickok{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#1e8e4e;color:#fff;font:700 13px/1 sans-serif}
+#avance{font-size:14px;font-weight:700}
+.btn svg{vertical-align:-3px;margin-right:6px}
+@media(prefers-reduced-motion:reduce){.btn .spin{animation-duration:2.4s}fieldset.ok legend::after{animation:none}}
 main section{overflow-x:clip}
 .hero-full{padding:0}
 @media(max-width:600px){header nav a:not(.btn){display:none}.brand{font-size:22px}.bar{padding:10px 16px}.btn{padding:12px 16px}}
@@ -270,7 +285,7 @@ main section{overflow-x:clip}
     </fieldset>
     <fieldset><legend>2. Tu historia</legend>
       <label>Para quién es el libro<input type="text" name="destinatario" required placeholder="Mi mamá, mis abuelos, mi pareja…"></label>
-      <label>¿Qué querés contar?<span class="hint">Qué momentos, lugares o personas aparecen y qué querés que se sienta al leerlo. Entre 3 y 6 líneas alcanzan.</span><textarea name="historia" required maxlength="1500"></textarea></label>
+      <label>¿Qué querés contar?<span class="hint">Qué momentos, lugares o personas aparecen y qué querés que se sienta al leerlo. Entre 3 y 6 líneas alcanzan, pero podés extenderte: es material de partida y yo lo edito para armar el relato.</span><textarea name="historia" id="historia" required maxlength="3000"></textarea><span class="hint" id="cuenta" aria-live="polite">0 / 3000</span></label>
       <label>Enlace a tu carpeta de Drive<span class="hint">Pegá acá el enlace de la carpeta con tus fotos. Tiene que estar compartida solo con mi correo.</span><input type="url" name="enlace" required placeholder="https://drive.google.com/…"></label>
       <label>Título <span class="hint">Opcional. Si no lo tenés, lo propongo yo.</span><input type="text" name="titulo" maxlength="80"></label>
     </fieldset>
@@ -289,10 +304,12 @@ main section{overflow-x:clip}
     <p id="pagoAR" style="margin-top:8px">Alias de Mercado Pago: <strong><span data-fill="alias"></span></strong>, a nombre de <span data-fill="titular"></span>.</p>
     <p>Monto de la seña: <strong id="montoSena"></strong></p>
     <p class="sub" id="notaPago" style="margin:8px 0 14px"></p>
-    <div class="row" id="filaCopiar"><button type="button" class="btn alt" id="copiar">Copiar alias</button></div>
+    <div class="row" id="filaCopiar"><button type="button" class="btn alt" id="copiar">Copiar alias</button><a class="btn" id="abrirMP" href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6a3 3 0 0 1 3-3h12v3H6a1 1 0 0 0 0 2h14a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6zm14 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>Copiar alias y abrir Mercado Pago</a></div>
+    <p class="sub" id="avisoMP" style="margin-top:10px"></p>
     <p class="sub" id="pagoPie" style="margin-top:14px"></p>
   </div>
-    <div><button class="btn" id="enviar" type="submit">Enviar pedido</button></div>
+    <p id="avance" aria-live="polite"></p>
+    <div><button class="btn" id="enviar" type="submit"><span class="spin" aria-hidden="true"></span><span id="txtEnviar">Enviar pedido</span></button></div>
     <div id="status" role="status" aria-live="polite"></div>
   </form>
 </div></section>
@@ -362,6 +379,10 @@ Object.assign(fill,{alias:CONFIG.alias,titular:CONFIG.titular});
 document.querySelectorAll("[data-fill]").forEach(e=>{
   if(e.dataset.fill==="contacto")e.innerHTML=contacto;else e.textContent=fill[e.dataset.fill];
 });
+$("#abrirMP").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(CONFIG.alias);$("#avisoMP").textContent="Alias copiado. En Mercado Pago elegí Transferir y pegalo."}
+  catch{$("#avisoMP").textContent="Copiá el alias a mano: "+CONFIG.alias}
+});
 $("#copiar").addEventListener("click",async e=>{
   try{await navigator.clipboard.writeText(CONFIG.alias);e.target.textContent="Alias copiado"}
   catch{e.target.textContent="Copialo a mano: "+CONFIG.alias}
@@ -386,13 +407,17 @@ for(const [k,e] of Object.entries(CONFIG.ediciones)){
   $('#edicion option[value="'+k+'"]').textContent=e.nombre+" ("+e.paginas+" págs. · hasta "+e.fotos+" fotos)";
 }
 f.addEventListener("input",resumen);resumen();
+const sets=[...f.querySelectorAll("fieldset")];
+function avance(){let ok=0;sets.forEach(fs=>{const r=[...fs.querySelectorAll("[required]")];const hecho=r.length>0&&r.every(el=>el.type==="checkbox"?el.checked:el.value.trim()!==""&&el.checkValidity());fs.classList.toggle("ok",hecho);if(hecho)ok++});$("#avance").textContent=ok+" de "+sets.length+" secciones completas"}
+f.addEventListener("input",avance);f.addEventListener("change",avance);avance();
+$("#historia").addEventListener("input",e=>{$("#cuenta").textContent=e.target.value.length+" / 3000"});
 
 document.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{
   $("#modelo").value=b.dataset.pick;resumen();
   $("#encargar").scrollIntoView();$("#modelo").focus();
 }));
 
-function say(msg,cls){st.className=cls;st.style.display="block";st.innerHTML=msg;st.scrollIntoView({block:"nearest"})}
+function say(msg,cls){st.className=cls;st.style.display="block";st.innerHTML=(cls==="ok"?'<span class="tickok" aria-hidden="true">✓</span>':"")+msg;st.scrollIntoView({block:"nearest"})}
 
 f.addEventListener("submit",async e=>{
   e.preventDefault();
@@ -404,14 +429,14 @@ f.addEventListener("submit",async e=>{
   if(CONFIG.endpoint.startsWith("REEMPLAZAR")){
     say("El formulario todavía no está conectado a la planilla. Configurá <code>endpoint</code> en el script.","err");return;
   }
-  const btn=$("#enviar");btn.disabled=true;
+  const btn=$("#enviar");btn.disabled=true;btn.classList.add("cargando");$("#txtEnviar").textContent="Enviando…";
   try{
     await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
     say(`Recibí tu pedido. Te voy a escribir desde <strong>${CONFIG.email}</strong> a tu correo (<strong>${d.email.replace(/</g,"&lt;")}</strong>) para confirmar el cupo. Si no lo ves, revisá la carpeta de spam. ${d.pais==="AR"?"Para reservarlo, pagá la seña con el alias de más arriba si todavía no lo hiciste.":"Con ese correo te envío los datos de transferencia en dólares para pagar la seña."} Si en 24 horas no tenés respuesta, escribime a ${CONFIG.email} o por <a href="https://www.instagram.com/yachay.li/">Instagram</a>.`,"ok");
     f.reset();resumen();
   }catch(err){
     say("No se pudo enviar el pedido. Probá de nuevo o escribime por Instagram.","err");
-  }finally{btn.disabled=false}
+  }finally{btn.disabled=false;btn.classList.remove("cargando");$("#txtEnviar").textContent="Enviar pedido"}
 });
 </script>
 </body>
